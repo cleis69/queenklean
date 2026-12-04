@@ -27,15 +27,15 @@ Les polices (Google Fonts) et les animations (GSAP, Lenis) se chargent en ligne.
 Les pages Locations et Bureaux pré-sélectionnent le bon profil dans le devis (`devis.html#location`, `#entreprise`).
 Le code postal tapé sur l’accueil est repris dans le devis.
 
-## Direction visuelle : « oui », avec un flacon pour « i »
+## Direction visuelle : Queen Klean, le flacon couronné pour « l »
 
 | | |
 |---|---|
-| Idée | Chaque question du client reçoit la même réponse : « oui ». Le « i » est un vaporisateur rose. |
-| Logo | « ou », le vaporisateur à la place du « i », puis « klean! ». Le nom s’écrit pareil dans le texte des pages. Le flacon seul sur un carré rose fait l’icône d’onglet. |
+| Idée | Le nom Queen Klean, avec un vaporisateur rose couronné à la place du « l ». Les questions du client reçoivent toujours la même réponse : « oui » (le « i » y reste un vaporisateur). |
+| Logo | « Queen K », le vaporisateur couronné à la place du « l », puis « ean! ». Le flacon est aussi haut que le « K » ; la couronne dépasse au-dessus. Le nom s’écrit pareil dans le texte des pages. Le flacon seul fait l’icône d’onglet. |
 | Couleurs | le **rose domine** : rose pâle « papier toilette » `#F5B6CD` (proche du Pantone 1895 C, à vérifier sur nuancier) pour les grands aplats (mur de faïence, « Vos questions », appel final, rideau d’ouverture), fond rose très pâle `#FDEFF4`, rose soutenu `#E0528A` pour le « ! », le flacon et les petits traits ; encre `#0F1419` pour le texte et les boutons ; blanc pour les cartes |
 | Polices | Bricolage Grotesque (titres, logo) et Figtree (texte), Google Fonts |
-| Haut de page | trois questions qui se relaient (locations, bureaux, particuliers) au-dessus d’un « ou! » géant. À droite, trois volets photo côte à côte sur un mur de faïence rose qui file jusqu’au bord de l’écran : le volet de la scène en cours s’ouvre en grand, les deux autres se replient en bandes étiquetées ; la liste « C’est fait » se coche en même temps. Survoler un raccourci ou un volet affiche sa scène, cliquer ouvre sa page. Sur mobile, les volets remontent juste sous le « ou! ». |
+| Haut de page | trois questions qui se relaient (locations, bureaux, particuliers) au-dessus d’un « Queen Klean! » géant (sur deux lignes sur ordinateur, une seule sur mobile). À droite, trois volets photo côte à côte sur un mur de faïence rose qui file jusqu’au bord de l’écran : le volet de la scène en cours s’ouvre en grand, les deux autres se replient en bandes étiquetées ; la liste « C’est fait » se coche en même temps. Survoler un raccourci ou un volet affiche sa scène, cliquer ouvre sa page. Sur mobile, les volets remontent juste sous le nom. |
 | Signature | le flacon qui pschitte à son arrivée à l’écran (on appuie, la brume part) : haut de page, bandeau défilant (entre les mots), rideau d’ouverture, liste des réponses, test du code postal, appel final, signature du pied de page, logo au survol |
 | Mouvement | rideau d’ouverture (première visite sur ordinateur), volets du haut de page, titres ligne par ligne, photos dévoilées, bandeau qui défile, boutons magnétiques, signature géante en pied de page. Tout s’arrête si le visiteur a réduit les animations. |
 
@@ -104,7 +104,8 @@ Le 4 décembre 2026, comparaison avec bekleen.net : repris le champ « Société
 
 - **WhatsApp** : vérifier que le 07 65 75 62 00 a bien un compte WhatsApp (sinon, les boutons WhatsApp ne mènent nulle part).
 - **Tarifs des simulateurs** (`TARIFS`) : calés sur le marché, mais pas encore sur vos coûts ni sur les prix déjà facturés à vos conciergeries. La ligne « Soit, TVA comprise » suppose une TVA à 20 % (`tva` : 0 la retire si la société n’en facture pas).
-- **Nom** : une entreprise de nettoyage « Oui Clean » (ouiclean.fr, Lyon 3e et Bron) existe déjà, dans le même métier, et a déposé la marque « oui clean la qualité d’un service responsable » (INPI n° 4091104, 2014, renouvelée, classes 37 et 44). Deux autres marques proches existent en classe 37 : « OuiClean » (n° 4672343, 2020) et « Ouïe Clean » (n° 4398303, 2017). Avis d’un avocat en propriété intellectuelle, ou nouveau nom, avant la mise en ligne.
+- **Nom** : **Queen Klean**, choisi le 4 décembre 2026. Recherche d’antériorité à l’INPI pas encore faite.
+- **Ancien nom écarté** : une entreprise de nettoyage « Oui Clean » (ouiclean.fr, Lyon 3e et Bron) existe déjà, dans le même métier, et a déposé la marque « oui clean la qualité d’un service responsable » (INPI n° 4091104, 2014, renouvelée, classes 37 et 44). Deux autres marques proches existent en classe 37 : « OuiClean » (n° 4672343, 2020) et « Ouïe Clean » (n° 4398303, 2017). D’où le changement de nom.
 - **E-mail et Instagram** : encore à l’ancien nom (`contact@ms-vdk.fr`, `madame.vdk`).
 - **Raison sociale** : B FIND IMMO (mentions légales). Forme juridique, capital, RCS, TVA et directeur de la publication restent à compléter.
 - **Déclaration « services à la personne »** : indispensable pour annoncer le crédit d’impôt de 50 %. Son numéro va dans les mentions légales.
