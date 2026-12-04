@@ -1,7 +1,7 @@
-# Oui Klean — Site
+# Queen Klean — Site
 
-Site vitrine de la société de ménage Oui Klean (Lyon, Paris, Rhône-Alpes, Île-de-France ; ailleurs en France sur demande).
-Oui Klean reprend l’activité de Ms. VDK (ms-vdk.fr) : contacts, prestations et identité légale viennent de ce site.
+Site vitrine de la société de ménage Queen Klean (Lyon, Paris, Rhône-Alpes, Île-de-France ; ailleurs en France sur demande).
+Queen Klean reprend l’activité de Ms. VDK (ms-vdk.fr) : contacts, prestations et identité légale viennent de ce site.
 HTML/CSS/JS natif : **double-cliquez sur `index.html`**, rien à installer.
 Les polices (Google Fonts) et les animations (GSAP, Lenis) se chargent en ligne. Sans connexion, le site reste lisible, avec des polices de repli et sans animation.
 
@@ -44,7 +44,7 @@ Le code postal tapé sur l’accueil est repris dans le devis.
 | Réglage | Rôle |
 |---|---|
 | `SITE_URL` | adresse publique (GitHub Pages, puis le vrai domaine) |
-| `NOM` | le nom en texte brut, là où le flacon ne se dessine pas (onglet, Google, partages, WhatsApp) : **Oui Klean** |
+| `NOM` | le nom en texte brut, là où le flacon ne se dessine pas (onglet, Google, partages, WhatsApp) : **Queen Klean** |
 | `TEL_AFFICHE`, `TEL_INTERNATIONAL` | 07 65 75 62 00, repris de ms-vdk.fr (appel et WhatsApp) |
 | `EMAIL` | ⚠️ encore `contact@ms-vdk.fr` : à remplacer par l’adresse du nouveau domaine |
 | `HORAIRES`, `FACEBOOK`, `INSTAGRAM` | repris de ms-vdk.fr (pied de page, devis) |
@@ -115,5 +115,5 @@ Le 4 décembre 2026, comparaison avec bekleen.net : repris le champ « Société
 - **Zones** : les 16 départements listés (Rhône-Alpes : 01, 07, 26, 38, 42, 69, 73, 74 ; Île-de-France : 75, 77, 78, 91, 92, 93, 94, 95).
 - **Hébergeur** : les mentions indiquent GitHub Pages (l’ancien site était chez OVH).
 - **Conditions de l’offre de bienvenue** (mentions légales, `#offre`) : nouveaux clients, une fois par foyer ou entreprise, code valable 3 mois, ménage offert = premier passage du devis, non cumulable. À ajuster à ce que vous accordez vraiment.
-- **Envoi des e-mails** : le service est déjà en ligne (inactif). Reste, une fois le domaine Oui Klean et ses adresses créés : compte Brevo propre à Oui Klean, domaine authentifié, clé API, puis `ENVOI_API` rempli. Marche à suivre : `envoi/LISEZ-MOI.md`, section « Où on en est ».
+- **Envoi des e-mails** : le service est déjà en ligne (inactif). Reste, une fois le domaine Queen Klean et ses adresses créés : compte Brevo propre à Queen Klean, domaine authentifié, clé API, puis `ENVOI_API` rempli. Marche à suivre : `envoi/LISEZ-MOI.md`, section « Où on en est ».
 - **Données personnelles** : les mentions annoncent une conservation de 3 ans après le dernier échange.

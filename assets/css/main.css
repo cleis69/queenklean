@@ -149,7 +149,7 @@ html.anime [data-vu].vu .flacon__brume { animation: pschit 1s var(--net) .15s bo
 html:not(.anime) .progression { display: none; }
 .rideau { display: none; }
 html.intro .rideau { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--accent); color: var(--encre); }
-.rideau .mot { display: flex; overflow: hidden; font: 800 clamp(64px, 11vw, 176px)/1.05 var(--titres); letter-spacing: -.06em; padding: 0 .08em .06em; }
+.rideau .mot { display: flex; overflow: hidden; font: 800 clamp(48px, 8.4vw, 136px)/1.05 var(--titres); padding-top: .2em; letter-spacing: -.06em; padding: 0 .08em .06em; }
 .rideau .mot span { display: inline-block; }
 html.intro .rideau .flacon { animation: presse .5s var(--net) .55s both; }
 html.intro .rideau .flacon__brume { animation: pschit 1s var(--net) .7s both; }
@@ -347,7 +347,7 @@ html.anime.intro .hero__oui .flacon__brume { animation-delay: 2.9s; }
 }
 
 /* Bandeau qui défile ------------------------------------------------------ */
-.defilant { overflow: hidden; white-space: nowrap; border-bottom: 1px solid var(--trait); padding: clamp(18px, 2.4vw, 30px) 0; }
+.defilant { overflow: hidden; white-space: nowrap; background: var(--blanc); border-block: 1px solid var(--trait); padding: clamp(18px, 2.4vw, 30px) 0; }
 .defilant .rangs { display: flex; width: max-content; }
 .defilant .rang { display: inline-flex; align-items: baseline; gap: clamp(18px, 2.4vw, 36px); padding-right: clamp(18px, 2.4vw, 36px); font: 600 clamp(26px, 3.6vw, 56px)/1 var(--titres); letter-spacing: -.035em; }
 .defilant b { font-weight: 800; }
@@ -703,7 +703,7 @@ textarea.saisie { resize: vertical; min-height: 110px; }
 .pied__bas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; margin-top: clamp(40px, 5vw, 72px); padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .16); font-size: 14.5px; color: rgba(255, 255, 255, .6); }
 .pied__liens { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 .signature { text-align: center; margin-top: clamp(20px, 3vw, 44px); }
-.signature span { display: block; font: 800 22.6vw/.8 var(--titres); letter-spacing: -.07em; white-space: nowrap; transform: translateY(9%); }
+.signature span { display: block; font: 800 15.6vw/.8 var(--titres); letter-spacing: -.07em; white-space: nowrap; transform: translateY(9%); }
 @media (max-width: 860px) { .pied__grille { grid-template-columns: 1fr 1fr; } .pied__grille > div:first-child { grid-column: 1 / -1; } }
 
 /* Barre mobile et sélecteur de couleur ------------------------------------ */
@@ -823,3 +823,18 @@ html.lenis, html.lenis body { height: auto; }
   .progression, .rideau { display: none !important; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Queen Klean : le flacon couronné prend la place du « l ». */
+/* Aussi haut que le « K » : on lit un « l ». La couronne dépasse au-dessus. */
+.flacon--reine { height: 1em; width: .44em; margin: 0 -.02em 0 .01em; }
+.logo { white-space: nowrap; }
+.logo .flacon--reine { margin-top: .2em; }
+.hero__oui--nom { font-size: clamp(76px, 9.2vw, 144px); line-height: .84; letter-spacing: -.06em; padding-top: .22em; }
+.hero__oui--nom > span + span { margin-top: .26em; }
+/* Sur mobile, le nom tient sur une seule ligne. */
+@media (max-width: 899px) {
+  .hero__oui--nom { font-size: clamp(36px, 14.5vw, 118px); white-space: nowrap; padding-top: .3em; }
+  .hero__oui--nom > span { display: inline-block; }
+  .hero__oui--nom > span + span { margin: 0 0 0 .22em; }
+}
+@media (max-width: 440px) { .entete .logo { font-size: 21px; } }

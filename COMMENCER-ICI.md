@@ -1,6 +1,6 @@
 # Commencer ici
 
-Mettre le site ou!klean! en ligne avec **GitHub Desktop**.
+Mettre le site Queen Klean en ligne avec **GitHub Desktop**.
 **Environ 10 minutes.** Pas de ligne de commande, pas de token.
 
 Avant de publier : remplace le **numéro provisoire** en haut de `outils/build.py`, puis lance `python3 outils/build.py` (voir `PUBLIER.md`).
@@ -22,7 +22,7 @@ Double-clique sur `index.html`. Tu dois voir :
 1. Ouvre **GitHub Desktop**
 2. Menu **File** → **Add Local Repository…** *(ou `Cmd + O`)*
 3. **Choose…** → sélectionne le dossier du site (celui qui contient `index.html`) → **Open**
-4. GitHub Desktop indique que ce n’est pas encore un dépôt : clique **create a repository**, nom `ouiklean`, puis **Create Repository**
+4. GitHub Desktop indique que ce n’est pas encore un dépôt : clique **create a repository**, nom `queenklean`, puis **Create Repository**
 
 ---
 
@@ -33,11 +33,11 @@ Double-clique sur `index.html`. Tu dois voir :
 
 | Champ | Valeur |
 |---|---|
-| **Name** | `ouiklean` *(exactement ce nom)* |
+| **Name** | `queenklean` *(exactement ce nom)* |
 | **Keep this code private** | 🔴 **DÉCOCHE CETTE CASE** |
 
-> ⚠️ **Le nom doit être `ouiklean`.** L’adresse du site, le sitemap et la page 404
-> sont réglés sur `cleis69.github.io/ouiklean/`. Avec un autre nom, change
+> ⚠️ **Le nom doit être `queenklean`.** L’adresse du site, le sitemap et la page 404
+> sont réglés sur `cleis69.github.io/queenklean/`. Avec un autre nom, change
 > `SITE_URL` en haut de `outils/build.py`, relance le build, puis fais commit + push.
 
 > ⚠️ **La case « Keep this code private » doit être décochée** : l’hébergement gratuit de GitHub Pages ne fonctionne que sur un dépôt public.
@@ -53,9 +53,9 @@ Double-clique sur `index.html`. Tu dois voir :
 3. Sous *Build and deployment* : **Source** `Deploy from a branch`, **Branch** `main` · `/ (root)`, **Save**
 4. **Attends 2 minutes**, rafraîchis la page
 
-Ton adresse : `https://cleis69.github.io/ouiklean/`
+Ton adresse : `https://cleis69.github.io/queenklean/`
 
-**Vérifie en ligne :** ouvre `https://cleis69.github.io/ouiklean/test`. Tu dois voir « Cette page n’existe pas! » avec la mise en forme du site.
+**Vérifie en ligne :** ouvre `https://cleis69.github.io/queenklean/test`. Tu dois voir « Cette page n’existe pas! » avec la mise en forme du site.
 
 ---
 
@@ -67,4 +67,4 @@ Ton adresse : `https://cleis69.github.io/ouiklean/`
 | **Push origin** grisé | Rien à envoyer, ou fais d’abord un commit. |
 | Erreur 404 juste après l’activation | Attends 2 minutes de plus. |
 | Pas de bouton Pages | Le dépôt est privé : **Settings** → tout en bas → **Change visibility** → Public. |
-| Page 404 sans mise en forme | Le dépôt ne s’appelle pas `ouiklean` : voir l’étape 3. |
+| Page 404 sans mise en forme | Le dépôt ne s’appelle pas `queenklean` : voir l’étape 3. |

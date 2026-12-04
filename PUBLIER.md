@@ -22,9 +22,9 @@ Les chemins du site sont relatifs : la même version marche en double-clic, sur 
 
 ## Le jour du vrai domaine
 
-Exemple avec `ouiklean.fr`.
+Exemple avec `queenklean.fr`.
 
-**1. Changer l’adresse.** En haut de `outils/build.py` : `SITE_URL = "https://ouiklean.fr/"`, puis `python3 outils/build.py`.
+**1. Changer l’adresse.** En haut de `outils/build.py` : `SITE_URL = "https://queenklean.fr/"`, puis `python3 outils/build.py`.
 Le build met à jour les balises canonical et og, le sitemap, le robots.txt et la page 404, et crée le fichier `CNAME`. Commit + Push.
 
 **2. Pointer le DNS** chez le registrar du domaine :

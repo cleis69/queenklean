@@ -21,13 +21,13 @@ from urllib.parse import quote, urlparse
 
 # ── Réglages : tout ce qui change d'un coup se règle ici ─────────────────
 # Adresse publique du site. GitHub Pages : https://<compte>.github.io/<dépôt>/
-# Le jour d'un vrai domaine, par exemple "https://ouiklean.fr/", puis relancez le build.
-SITE_URL = "https://cleis69.github.io/ouiklean/"
+# Le jour d'un vrai domaine, par exemple "https://queenklean.fr/", puis relancez le build.
+SITE_URL = "https://cleis69.github.io/queenklean/"
 
 # Le nom, là où le flacon ne peut pas être dessiné (onglet, Google, partages, WhatsApp).
-NOM = "Oui Klean"
+NOM = "Queen Klean"   # choisi le 04/12/2026 (avant : Oui Klean)
 
-# Contact, repris du site ms-vdk.fr (Ms. VDK devient Oui Klean).
+# Contact, repris du site ms-vdk.fr (Ms. VDK devient Queen Klean).
 TEL_AFFICHE = "07 65 75 62 00"      # tel qu'on le lit sur le site
 TEL_INTERNATIONAL = "33765756200"   # le même, sans « + » ni espaces (WhatsApp et appel)
 EMAIL = "contact@ms-vdk.fr"         # ⚠️ à remplacer par l'adresse du nouveau domaine
@@ -110,7 +110,7 @@ PARTS = Path(__file__).resolve().parent / "partials"
 SRC = ROOT / "src"
 
 # Le nom dans le texte : « ou », le flacon à la place du « i », « klean! ».
-MARQUE = f'<span class="marque"><span aria-hidden="true">ou{{{{flacon}}}}klean<b>!</b></span><span class="sr">{NOM}</span></span>'
+MARQUE = f'<span class="marque"><span aria-hidden="true">Queen K{{{{flacon_reine}}}}ean<b>!</b></span><span class="sr">{NOM}</span></span>'
 # La réponse « oui », avec le flacon qui pschitte à son arrivée à l'écran.
 OUI = '<span class="oui" aria-hidden="true">ou{{flacon}}</span><span class="sr">Oui.</span>'
 
@@ -139,6 +139,17 @@ FLACON = ('<svg class="flacon" viewBox="0 0 44 100" aria-hidden="true">'
           '<rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/>'
           '<g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/>'
           '<circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg>')
+
+# Le logo Queen Klean : le même flacon, couronné, prend la place du « l » de « Klean ».
+FLACON_REINE = ('<svg class="flacon flacon--reine" viewBox="0 0 44 100" aria-hidden="true">'
+                '<path class="flacon__couronne" d="M9-3V-19l6.5 7L22-22l6.5 10L35-19V-3z"/>'
+                '<path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/>'
+                '<path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/>'
+                '<rect x="22" y="21" width="10" height="9" rx="1.5"/>'
+                '<path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/>'
+                '<rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/>'
+                '<g class="flacon__brume"><path d="M-6 6c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/>'
+                '<circle cx="-17" cy="21" r="1.8"/></g></svg>')
 
 # Les propositions de logo ; le CSS n'affiche que celle choisie (html[data-logo]).
 # --- Calligrammes : le mot est découpé dans l'objet (F, G) ou dessiné avec des objets (H) ---
@@ -225,7 +236,7 @@ LOGOS = ('<span class="logo-a" aria-hidden="true">ou<b class="bang">!</b>klean<b
          '<span class="logo-b" aria-hidden="true">ou{{eclat}}klean{{eclat}}</span>'
          '<span class="logo-c" aria-hidden="true"><span class="bulle">oui</span>klean<b>!</b></span>'
          '<span class="logo-d" aria-hidden="true"><span class="savon"><span>oui</span></span>klean<b>!</b></span>'
-         '<span class="logo-e" aria-hidden="true">ou{{flacon}}klean<b>!</b></span>'
+         '<span class="logo-e" aria-hidden="true">Queen K{{flacon_reine}}ean<b>!</b></span>'
          '<span class="logo-f" aria-hidden="true">{{eponge}}klean<b>!</b></span>'
          '<span class="logo-g" aria-hidden="true">{{maison}}</span>'
          '<span class="logo-h" aria-hidden="true">{{obulle}}{{seau}}{{flacon}}klean<b>!</b></span>')
@@ -236,7 +247,7 @@ def jetons(s):
     wa = f"https://wa.me/{TEL_INTERNATIONAL}?text={quote(MESSAGE_WA)}"
     s = s.replace("{{marque}}", MARQUE).replace("{{oui}}", OUI)
     s = re.sub(r"\{\{icon:(\w+)\}\}", lambda m: ICONS[m.group(1)], s)
-    s = s.replace("{{logo}}", LOGOS).replace("{{eclat}}", ECLAT).replace("{{flacon}}", FLACON).replace("{{defs}}", DEFS)
+    s = s.replace("{{logo}}", LOGOS).replace("{{eclat}}", ECLAT).replace("{{flacon_reine}}", FLACON_REINE).replace("{{flacon}}", FLACON).replace("{{defs}}", DEFS)
     for jeton, svg in (("eponge", EPONGE), ("maison_i", MAISON_I), ("maison", MAISON),
                        ("obulle", OBULLE), ("seau", SEAU)):
         s = s.replace("{{" + jeton + "}}", svg)
