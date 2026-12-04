@@ -1,0 +1,5 @@
+.DS_Store
+.claude/
+envoi/node_modules/
+envoi/.wrangler/
+envoi/.dev.vars

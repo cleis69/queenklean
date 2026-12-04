@@ -1,0 +1,105 @@
+<section class="appel" aria-labelledby="appel-t">
+  <div class="wrap">
+    <h2 id="appel-t" data-sans-split><span class="appel__q">On s’occupe de votre ménage&nbsp;?</span> {{oui}}</h2>
+    <div class="appel__actions apparait">
+      <a class="btn btn--clair" href="devis.html">Demander un devis gratuit {{icon:arrow}}</a>
+      <a class="btn btn--contour" href="{{wa}}" target="_blank" rel="noopener">{{icon:wa}} Écrire sur WhatsApp</a>
+    </div>
+  </div>
+</section>
+<footer class="pied">
+  <div class="wrap">
+    <div class="pied__grille">
+      <div>
+        <a class="logo" href="index.html" aria-label="Oui Klean, accueil">{{logo}}</a>
+        <p class="pied__mot">Société de ménage pour les locations saisonnières, les bureaux, les commerces et les particuliers. Produits écologiques, équipe formée.</p>
+        <p class="pied__horaires">{{horaires}}</p>
+        <div class="pied__reseaux">
+          <a class="rond" href="{{facebook}}" target="_blank" rel="noopener" aria-label="Oui Klean sur Facebook">{{icon:fb}}</a>
+          <a class="rond" href="{{instagram}}" target="_blank" rel="noopener" aria-label="Oui Klean sur Instagram">{{icon:ig}}</a>
+        </div>
+      </div>
+      <div>
+        <h3>Nos services</h3>
+        <ul>
+          <li><a href="locations.html#simulateur">Locations saisonnières</a></li>
+          <li><a href="entreprises.html#simulateur">Bureaux, hôtels et commerces</a></li>
+          <li><a href="entreprises.html#chantier">Fin de chantier</a></li>
+          <li><a href="particuliers.html">Ménage à domicile</a></li>
+          <li><a href="particuliers.html#forfait">Forfait mensuel</a></li>
+          <li><a href="particuliers.html#specialises">Canapés, moquettes, punaises de lit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Où nous intervenons</h3>
+        <ul>
+          <li>Lyon et Rhône-Alpes</li>
+          <li>Paris et Île-de-France</li>
+          <li>Ailleurs en France, sur demande</li>
+          <li><a href="index.html#zones">Vérifier mon code postal</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Nous joindre</h3>
+        <ul>
+          <li><a href="{{tel}}">{{tel_affiche}}</a></li>
+          <li><a href="{{wa}}" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="mailto:{{email}}">{{email}}</a></li>
+          <li><a href="devis.html">Demander un devis</a></li>
+          <!-- offre --><li data-envoi-email><button class="pied__offre" type="button" data-ouvrir-offre>{{offre_Titre}}</button></li><!-- /offre -->
+        </ul>
+      </div>
+    </div>
+    <div class="pied__bas">
+      <span>© <span data-annee>2026</span> {{marque}}</span>
+      <span class="pied__liens"><a href="conseils.html">Conseils</a><a href="recrutement.html">Nous rejoindre</a><a href="mentions-legales.html">Mentions légales</a></span>
+    </div>
+  </div>
+  <div class="signature" data-vu aria-hidden="true"><span>ou{{flacon}}klean<b>!</b></span></div>
+  <template id="t-oui">{{oui}}</template>
+</footer>
+<!-- offre --><!-- fenetre -->
+<dialog class="offre" id="offre" aria-labelledby="offre-t">
+  <div class="offre__boite">
+    <button class="offre__fermer" type="button" data-fermer aria-label="Fermer">{{icon:plus}}</button>
+    <div class="offre__visuel" aria-hidden="true">
+      <p class="offre__gros"><span>1<sup>er</sup></span> ménage <br>offert</p>
+      <span class="offre__flacon">{{flacon}}</span>
+    </div>
+    <div class="offre__corps">
+      <p class="surtitre">Offre de bienvenue</p>
+      <form class="offre__form" novalidate>
+        <h2 id="offre-t">{{offre_Titre}}.</h2>
+        <p class="offre__texte">{{offre_Condition}}&nbsp;: laissez vos coordonnées, votre code arrive tout de suite par e-mail.</p>
+        <div class="offre__champs">
+          <p class="offre__champ offre__champ--large"><label for="offre-nom">Nom ou entreprise</label>
+            <input class="saisie" id="offre-nom" name="nom" autocomplete="name" maxlength="80" placeholder="Marie Dupont, ou le nom de votre société" required></p>
+          <p class="offre__champ"><label for="offre-tel">Téléphone</label>
+            <input class="saisie" id="offre-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="06 12 34 56 78" required></p>
+          <p class="offre__champ"><label for="offre-email">E-mail</label>
+            <input class="saisie" id="offre-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="votre@e-mail.fr" required></p>
+        </div>
+        <button class="btn btn--plein offre__envoyer" type="submit">Recevoir mon code {{icon:arrow}}</button>
+        <input class="piege" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="offre__accord"><input type="checkbox" name="offres" value="1"><span>Recevoir aussi les bons plans {{nom}}, un e-mail par mois au plus. Désinscription en un clic.</span></label>
+        <p class="offre__erreur" role="alert"></p>
+      </form>
+      <div class="offre__merci" hidden>
+        <h2 tabindex="-1">C’est envoyé&nbsp;!</h2>
+        <p class="offre__texte">Votre code vient de partir à <b data-offre-email></b>. Il arrive en général en moins d’une minute&nbsp;; pensez à regarder dans les indésirables.</p>
+        <p class="offre__texte" data-offre-demo hidden><i>Aperçu local&nbsp;: aucun e-mail n’est parti.</i></p>
+        <a class="btn btn--plein" href="devis.html">Demander mon devis {{icon:arrow}}</a>
+      </div>
+      <p class="offre__petit">Réservée aux nouveaux clients, une fois par foyer ou par entreprise. Code valable {{offre_validite}}&nbsp;mois. {{offre_fin}} <a href="mentions-legales.html#offre">Conditions et données personnelles</a></p>
+      <button class="offre__non" type="button" data-fermer>Non merci</button>
+    </div>
+  </div>
+</dialog>
+<!-- /fenetre --><!-- /offre -->
+<div class="barre" role="region" aria-label="Contact rapide">
+  <a class="btn btn--plein" href="devis.html">Devis gratuit {{icon:arrow}}</a>
+  <a class="rond rond--wa" href="{{wa}}" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">{{icon:wa}}</a>
+  <a class="rond" href="{{tel}}" aria-label="Appeler le {{tel_affiche}}">{{icon:tel}}</a>
+</div>
+<script src="assets/js/calculs.js" defer></script>
+<script src="assets/js/site.js" defer></script>

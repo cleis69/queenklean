@@ -1,0 +1,69 @@
+{
+  "nom": "Oui Klean",
+  "site": "https://cleis69.github.io/ouiklean/",
+  "email": "contact@ms-vdk.fr",
+  "tel_affiche": "07 65 75 62 00",
+  "tel_intl": "33765756200",
+  "offre": {
+    "active": true,
+    "titre": "votre premier ménage offert",
+    "condition": "pour un premier mois de ménage réservé",
+    "validite_mois": 3,
+    "fin": ""
+  },
+  "tarifs": {
+    "conciergerie": {
+      "menage": {
+        "studio": 45,
+        "t2": 55,
+        "t3": 70,
+        "t4": 90
+      },
+      "lits": {
+        "studio": 1,
+        "t2": 1,
+        "t3": 2,
+        "t4": 3
+      },
+      "linge": 14,
+      "reassort": 6,
+      "photos": 5,
+      "remises": [
+        [
+          20,
+          5
+        ],
+        [
+          50,
+          10
+        ],
+        [
+          100,
+          15
+        ]
+      ],
+      "tva": 20
+    },
+    "bureaux": {
+      "taux": 28,
+      "cadence": {
+        "bureaux": 220,
+        "commerce": 180,
+        "sante": 140
+      },
+      "sanitaire": 0.15,
+      "fixe": 0.25,
+      "minimum": 1,
+      "minimum_hebdo": 1.5,
+      "vitres": 0.15,
+      "vitres_min": 45,
+      "consommables": 1.5
+    },
+    "particuliers": {
+      "taux": 30,
+      "repassage": 1,
+      "credit": 50
+    }
+  },
+  "accent": "#E0528A"
+}

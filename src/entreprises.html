@@ -1,0 +1,159 @@
+<!--
+title: Nettoyage de bureaux et de commerces à Lyon et à Paris · Oui Klean
+desc: Entretien de bureaux, de commerces, d’hôtels, de restaurants et de copropriétés, fin de chantier et remise en état, à Lyon, à Paris, en Rhône-Alpes et en Île-de-France. Simulateur de prix et devis gratuit.
+page: entreprises
+-->
+<section class="tete">
+  <div class="wrap">
+    <div class="tete__grille">
+      <div>
+        <p class="surtitre" data-intro-fondu>Bureaux et commerces</p>
+        <h1 data-intro-fondu>Des locaux nets avant le premier café<b>!</b></h1>
+      </div>
+      <div data-intro-fondu>
+        <p>L’entretien de vos bureaux et de votre commerce, aux heures où personne ne travaille&nbsp;: tôt le matin, le soir ou le week-end.</p>
+        <div class="hero__actions">
+          <a class="btn btn--plein" href="#simulateur">Estimer mon contrat {{icon:arrow}}</a>
+          <a class="btn btn--contour" href="devis.html#entreprise">Demander un devis</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="wrap"><div class="bandeau" data-image data-parallax="8"><img src="assets/img/bureau.webp" alt="Salle de réunion vide et nette au petit matin, table en chêne et cloisons vitrées sans une trace" width="1200" height="1490"></div></div>
+
+<section class="bloc">
+  <div class="wrap">
+    <div class="bloc__tete">
+      <h2>Ce que nous entretenons.</h2>
+      <p class="apparait">Un cahier des charges établi avec vous, puis tenu à chaque passage.</p>
+    </div>
+    <ul class="prestations">
+      <li class="apparait"><h3>Bureaux</h3><p>Postes de travail, salles de réunion, sols, poubelles, cuisine et coin café&nbsp;: un espace où l’on a envie de s’asseoir.</p></li>
+      <li class="apparait"><h3>Sanitaires</h3><p>Nettoyés, désinfectés et réapprovisionnés, à chaque passage.</p></li>
+      <li class="apparait"><h3>Commerces et boutiques</h3><p>Sols, comptoirs, cabines, réserve&nbsp;: un magasin prêt avant l’ouverture des portes.</p></li>
+      <li class="apparait"><h3>Hôtels et résidences</h3><p>Chambres, parties communes, halls et escaliers&nbsp;: un entretien calé sur vos arrivées et vos départs.</p></li>
+      <li class="apparait"><h3>Restaurants</h3><p>Salle, cuisine et sanitaires&nbsp;: un service qui commence dans un lieu net, avant les premiers couverts.</p></li>
+      <li class="apparait"><h3>Copropriétés</h3><p>Hall, escaliers, ascenseur, vitres des parties communes et local poubelles&nbsp;: un immeuble soigné pour ses résidents.</p></li>
+      <li class="apparait"><h3>Vitres et vitrines</h3><p>Vitrines, cloisons vitrées et portes d’entrée&nbsp;: la première chose que voient vos clients.</p></li>
+      <li class="apparait"><h3>Moquettes</h3><p>Shampoing et détachage des moquettes de bureaux, de couloirs et de chambres.</p></li>
+      <li class="apparait" id="chantier"><h3>Fin de chantier et remise en état</h3><p>Poussière de plâtre, traces de peinture, vitres, sols&nbsp;: des locaux rendus propres avant la livraison, l’emménagement ou l’arrivée d’un nouveau locataire.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="bloc bloc--blanc" id="simulateur">
+  <div class="wrap">
+    <div class="bloc__tete">
+      <h2>Estimez votre contrat d’entretien.</h2>
+      <p class="apparait">Surface, sanitaires, passages&nbsp;: un ordre de prix mensuel tout de suite. Le devis gratuit le confirme après une visite.</p>
+    </div>
+    <form class="simu" data-simu="bureaux" data-wa="{{tel_intl}}" action="devis.html#entreprise" novalidate>
+      <div class="fiche">
+        <fieldset class="champ">
+          <legend>Vos locaux</legend>
+          <div class="puces">
+            <label class="puce"><input type="radio" name="local" value="bureaux" checked><span>Bureaux</span></label>
+            <label class="puce"><input type="radio" name="local" value="commerce"><span>Commerce ou boutique</span></label>
+            <label class="puce"><input type="radio" name="local" value="sante"><span>Cabinet médical ou paramédical</span></label>
+          </div>
+        </fieldset>
+        <div class="champ">
+          <label for="sb-surface">Surface à entretenir <output class="champ__valeur" for="sb-surface" data-valeur="surface">150&nbsp;m²</output></label>
+          <input class="glisse" id="sb-surface" name="surface" type="range" min="20" max="1500" step="10" value="150">
+        </div>
+        <fieldset class="champ">
+          <legend>Passages par semaine</legend>
+          <div class="puces puces--chiffres">
+            <label class="puce"><input type="radio" name="passages" value="1"><span>1</span></label>
+            <label class="puce"><input type="radio" name="passages" value="2"><span>2</span></label>
+            <label class="puce"><input type="radio" name="passages" value="3" checked><span>3</span></label>
+            <label class="puce"><input type="radio" name="passages" value="4"><span>4</span></label>
+            <label class="puce"><input type="radio" name="passages" value="5"><span>5</span></label>
+          </div>
+        </fieldset>
+        <div class="deux">
+          <div class="champ">
+            <label for="sb-sanitaires">Blocs sanitaires</label>
+            <div class="pas">
+              <button type="button" data-pas="-1" aria-label="Un bloc sanitaire de moins">−</button>
+              <input id="sb-sanitaires" name="sanitaires" type="number" inputmode="numeric" min="0" max="20" value="1">
+              <button type="button" data-pas="1" aria-label="Un bloc sanitaire de plus">+</button>
+            </div>
+          </div>
+        </div>
+        <fieldset class="champ">
+          <legend>Créneau souhaité</legend>
+          <div class="puces">
+            <label class="puce"><input type="radio" name="creneau" value="tot" checked><span>Tôt le matin</span></label>
+            <label class="puce"><input type="radio" name="creneau" value="journee"><span>En journée</span></label>
+            <label class="puce"><input type="radio" name="creneau" value="soir"><span>Le soir</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="champ">
+          <legend>En plus <small>facultatif</small></legend>
+          <div class="puces">
+            <label class="puce"><input type="checkbox" name="option" value="vitres"><span>Vitres intérieures, une fois par mois</span></label>
+            <label class="puce"><input type="checkbox" name="option" value="consommables"><span>Papier, savon et sacs fournis</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="champ champ--dernier coord">
+          <legend>Vos coordonnées</legend>
+          <div class="coord__grille">
+            <div class="coord__champ" data-envoi-email><label for="sb-email">E-mail <small>pour recevoir le devis</small></label><input class="saisie" id="sb-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="vous@exemple.fr"></div>
+            <div class="coord__champ"><label for="sb-prenom">Prénom <small>facultatif</small></label><input class="saisie" id="sb-prenom" name="prenom" autocomplete="given-name"></div>
+            <div class="coord__champ"><label for="sb-societe">Société <small>facultatif</small></label><input class="saisie" id="sb-societe" name="societe" autocomplete="organization" maxlength="80"></div>
+            <div class="coord__champ" data-envoi-email><label for="sb-tel">Téléphone <small>facultatif</small></label><input class="saisie" id="sb-tel" name="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"></div>
+            <div class="coord__champ"><label for="sb-cp">Code postal <small>facultatif</small></label><input class="saisie" id="sb-cp" name="cp" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="75011"></div>
+          </div>
+          <input class="piege" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </fieldset>
+      </div>
+      <aside class="simu__total">
+        <p class="surtitre">Votre estimation</p>
+        <p class="simu__prix" aria-hidden="true"><span data-sortie="prix">—</span>&nbsp;€<small data-sortie="unite">HT par mois</small></p>
+        <ul class="simu__lignes" data-sortie="lignes"></ul>
+        <p class="simu__bas" data-sortie="bas"></p>
+        <p class="sr" aria-live="polite" data-sortie="annonce"></p>
+        <div class="simu__boutons">
+          <button class="btn btn--clair" type="button" data-envoyer data-envoi-email>{{icon:mail}} Recevoir mon devis par e-mail</button>
+          <button class="btn btn--wa" type="submit">{{icon:wa}} Recevoir mon devis sur WhatsApp</button>
+        </div>
+        <p class="simu__retour" role="status" aria-live="polite" data-envoi-email></p>
+        <p class="simu__code" data-code-offre hidden>Code de bienvenue <b></b> joint à votre demande.</p>
+        <p class="simu__note">Prix indicatifs hors taxes. Hôtels, résidences et fin de chantier&nbsp;: sur devis. Le devis gratuit confirme le prix après visite.</p>
+      </aside>
+    </form>
+  </div>
+  <script type="application/json" id="tarifs">{{tarifs}}</script>
+</section>
+
+<section class="bloc reponses">
+  <div class="wrap">
+    <div class="bloc__tete">
+      <h2>Avant de nous confier vos locaux.</h2>
+      <p class="apparait">Les questions des responsables de bureaux et de boutiques.</p>
+    </div>
+    <ul>
+      <li class="reponse"><h3>En dehors de vos heures d’ouverture&nbsp;?</h3><p>Tôt le matin, le soir ou le week-end&nbsp;: nous passons quand vos équipes ne sont pas là.</p>{{oui}}</li>
+      <li class="reponse"><h3>Un interlocuteur unique&nbsp;?</h3><p>Une seule personne à contacter pour tout ajuster&nbsp;: horaires, consignes, besoins ponctuels.</p>{{oui}}</li>
+      <li class="reponse"><h3>Une facture par mois&nbsp;?</h3><p>Une facture mensuelle, claire, à votre nom de société.</p>{{oui}}</li>
+      <li class="reponse"><h3>Plusieurs sites, à Lyon et à Paris&nbsp;?</h3><p>Nous intervenons dans les deux régions, avec le même cahier des charges.</p>{{oui}}</li>
+    </ul>
+  </div>
+</section>
+
+<section class="bloc">
+  <div class="wrap">
+    <div class="bloc__tete">
+      <h2>Comment on démarre.</h2>
+      <p class="apparait">De la visite au premier passage, tout est écrit avant de commencer.</p>
+    </div>
+    <ol class="etapes">
+      <li class="etape apparait"><h3>La visite</h3><p>Nous voyons vos locaux, ou nous en parlons au téléphone&nbsp;: surfaces, horaires, accès, points sensibles.</p></li>
+      <li class="etape apparait"><h3>Le cahier des charges</h3><p>Ce qui est fait, à quelle fréquence et à quelle heure&nbsp;: tout est écrit dans le devis, gratuit.</p></li>
+      <li class="etape apparait"><h3>Votre intervenant</h3><p>Toujours le même, qui apprend vos consignes. S’il est absent, nous organisons son remplacement et vous prévenons.</p></li>
+      <li class="etape apparait"><h3>Le suivi</h3><p>Un interlocuteur unique pour ajuster le planning, et une facture claire chaque mois.</p></li>
+    </ol>
+  </div>
+</section>

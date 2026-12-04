@@ -1,0 +1,110 @@
+<!--
+title: Demander un devis gratuit · Oui Klean
+desc: Demandez votre devis de ménage gratuit et sans engagement : particuliers, locations saisonnières, bureaux et commerces, à Lyon, à Paris, en Rhône-Alpes et en Île-de-France.
+page: devis
+body: sans-appel
+-->
+<section class="tete">
+  <div class="wrap">
+    <p class="surtitre" data-intro-fondu>Devis gratuit et sans engagement</p>
+    <h1 data-intro-fondu>Dites-nous tout<b>!</b></h1>
+  </div>
+</section>
+
+<div class="wrap devis">
+  <form class="fiche" data-devis data-wa="{{tel_intl}}" novalidate>
+    <fieldset class="champ">
+      <legend>Vous êtes</legend>
+      <div class="puces">
+        <label class="puce"><input type="radio" name="profil" value="Propriétaire ou conciergerie" data-profil="location" checked><span>Propriétaire ou conciergerie</span></label>
+        <label class="puce"><input type="radio" name="profil" value="Entreprise ou commerce" data-profil="entreprise"><span>Entreprise ou commerce</span></label>
+        <label class="puce"><input type="radio" name="profil" value="Particulier" data-profil="particulier"><span>Particulier</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="champ">
+      <legend>Ce qu’il vous faut <small>plusieurs choix possibles</small></legend>
+      <div class="puces">
+        <label class="puce" data-pour="particulier"><input type="checkbox" name="prestation" value="Ménage régulier"><span>Ménage régulier</span></label>
+        <label class="puce" data-pour="particulier"><input type="checkbox" name="prestation" value="Repassage"><span>Repassage</span></label>
+        <label class="puce" data-pour="particulier"><input type="checkbox" name="prestation" value="Emménagement ou déménagement"><span>Emménagement ou déménagement</span></label>
+        <label class="puce" data-pour="particulier"><input type="checkbox" name="prestation" value="Canapé"><span>Canapé</span></label>
+        <label class="puce" data-pour="particulier entreprise"><input type="checkbox" name="prestation" value="Moquettes"><span>Moquettes</span></label>
+        <label class="puce" data-pour="particulier location entreprise"><input type="checkbox" name="prestation" value="Avant ou après traitement des punaises de lit"><span>Avant ou après punaises de lit</span></label>
+        <label class="puce" data-pour="location"><input type="checkbox" name="prestation" value="Ménage entre deux voyageurs"><span>Ménage entre deux voyageurs</span></label>
+        <label class="puce" data-pour="location"><input type="checkbox" name="prestation" value="Linge de maison"><span>Linge de maison</span></label>
+        <label class="puce" data-pour="entreprise"><input type="checkbox" name="prestation" value="Entretien des bureaux"><span>Entretien des bureaux</span></label>
+        <label class="puce" data-pour="entreprise"><input type="checkbox" name="prestation" value="Entretien d’un commerce"><span>Entretien d’un commerce</span></label>
+        <label class="puce" data-pour="entreprise"><input type="checkbox" name="prestation" value="Hôtel ou résidence"><span>Hôtel ou résidence</span></label>
+        <label class="puce" data-pour="entreprise"><input type="checkbox" name="prestation" value="Restaurant"><span>Restaurant</span></label>
+        <label class="puce" data-pour="entreprise"><input type="checkbox" name="prestation" value="Parties communes de copropriété"><span>Copropriété</span></label>
+        <label class="puce" data-pour="entreprise"><input type="checkbox" name="prestation" value="Fin de chantier ou remise en état"><span>Fin de chantier</span></label>
+        <label class="puce" data-pour="particulier location entreprise"><input type="checkbox" name="prestation" value="Vitres"><span>Vitres</span></label>
+        <label class="puce" data-pour="particulier location"><input type="checkbox" name="prestation" value="Grand nettoyage"><span>Grand nettoyage</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="champ">
+      <legend>À quel rythme&nbsp;?</legend>
+      <div class="puces">
+        <label class="puce"><input type="radio" name="rythme" value="Une seule fois"><span>Une seule fois</span></label>
+        <label class="puce"><input type="radio" name="rythme" value="Chaque semaine"><span>Chaque semaine</span></label>
+        <label class="puce"><input type="radio" name="rythme" value="Tous les quinze jours"><span>Tous les quinze jours</span></label>
+        <label class="puce"><input type="radio" name="rythme" value="Selon les réservations"><span>Selon les réservations</span></label>
+        <label class="puce"><input type="radio" name="rythme" value="Plusieurs fois par semaine"><span>Plusieurs fois par semaine</span></label>
+      </div>
+    </fieldset>
+    <div class="coord__grille coord__grille--devis">
+      <div class="coord__champ">
+        <label for="d-cp">Code postal</label>
+        <input class="saisie" id="d-cp" name="cp" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="69003">
+        <p class="devis__cp" aria-live="polite" data-vu data-vu-manuel></p>
+      </div>
+      <div class="coord__champ">
+        <label for="d-prenom">Prénom <small>facultatif</small></label>
+        <input class="saisie" id="d-prenom" name="prenom" autocomplete="given-name">
+      </div>
+      <div class="coord__champ" data-pour="location entreprise">
+        <label for="d-societe">Société <small>facultatif</small></label>
+        <input class="saisie" id="d-societe" name="societe" autocomplete="organization" maxlength="80">
+      </div>
+      <div class="coord__champ" data-envoi-email>
+        <label for="d-email">E-mail <small>pour une réponse par e-mail</small></label>
+        <input class="saisie" id="d-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="vous@exemple.fr">
+      </div>
+      <div class="coord__champ" data-envoi-email>
+        <label for="d-tel">Téléphone <small>facultatif</small></label>
+        <input class="saisie" id="d-tel" name="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78">
+      </div>
+    </div>
+    <input class="piege" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="champ">
+      <label for="d-detail">Un mot de plus <small>surface, nombre de pièces, accès…</small></label>
+      <textarea class="saisie" id="d-detail" name="detail" rows="3"></textarea>
+    </div>
+    <p class="devis__code" data-code-offre hidden>Code de bienvenue <b></b> joint à votre demande.</p>
+    <div class="devis__envoi">
+      <button class="btn btn--plein" type="button" data-envoyer data-envoi-email>{{icon:mail}} Envoyer par e-mail</button>
+      <button class="btn btn--wa" type="submit">{{icon:wa}} Envoyer sur WhatsApp</button>
+      <a class="btn btn--contour" href="{{tel}}">{{icon:tel}} {{tel_affiche}}</a>
+    </div>
+    <p class="devis__retour" role="status" aria-live="polite" data-envoi-email></p>
+    <p class="devis__erreur" role="alert"></p>
+  </form>
+
+  <aside class="rappel">
+    <div>
+      <h2>Votre devis</h2>
+      <ul>
+        <li>{{oui}} Gratuit</li>
+        <li>{{oui}} Sans engagement</li>
+        <li>{{oui}} Détaillé, prestation par prestation</li>
+        <li>{{oui}} 50&nbsp;% de crédit d’impôt pour les particuliers</li>
+      </ul>
+    </div>
+    <div class="rappel__contact">
+      <h2>Nous joindre</h2>
+      <p><a href="{{tel}}">{{tel_affiche}}</a><br><a href="mailto:{{email}}">{{email}}</a></p>
+      <p class="petit">{{horaires}}</p>
+    </div>
+    <a class="btn btn--plein" href="{{wa_nu}}" target="_blank" rel="noopener">Plutôt écrire librement {{icon:arrow}}</a>
+  </aside>
+</div>

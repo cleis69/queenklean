@@ -1,0 +1,134 @@
+<!--
+title: Ménage de locations saisonnières à Lyon et à Paris · Oui Klean
+desc: Ménage entre deux voyageurs, linge de maison et réassort pour les propriétaires et les conciergeries, à Lyon, à Paris et ailleurs en France. Simulateur de prix en ligne.
+page: locations
+-->
+<section class="tete">
+  <div class="wrap">
+    <div class="tete__grille">
+      <div>
+        <p class="surtitre" data-intro-fondu>Locations saisonnières</p>
+        <h1 data-intro-fondu>Votre logement prêt avant chaque arrivée<b>!</b></h1>
+      </div>
+      <div data-intro-fondu>
+        <p>Entre deux séjours, nous remettons le logement à zéro&nbsp;: ménage, lit fait, linge changé, salle de bain prête. Pour les propriétaires comme pour les conciergeries.</p>
+        <div class="hero__actions">
+          <a class="btn btn--plein" href="#simulateur">Estimer le prix d’un ménage {{icon:arrow}}</a>
+          <a class="btn btn--contour" href="devis.html#location">Demander un devis</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="wrap"><div class="bandeau" data-image data-parallax="8"><img src="assets/img/studio.webp" alt="Studio prêt pour des voyageurs : lit fait, serviettes roulées, clés posées sur la table" width="1200" height="1490"></div></div>
+
+<section class="bloc">
+  <div class="wrap">
+    <div class="bloc__tete">
+      <h2>Ce que nous faisons entre deux voyageurs.</h2>
+      <p class="apparait">Le logement doit ressembler à ses photos. À chaque arrivée.</p>
+    </div>
+    <ul class="prestations">
+      <li class="apparait"><h3>Le ménage complet</h3><p>Sols, cuisine, vaisselle, salle de bain, poubelles, poussières&nbsp;: rien ne trahit le passage du voyageur précédent.</p></li>
+      <li class="apparait"><h3>Le lit et le linge</h3><p>Lits faits au carré, serviettes posées, linge sale emporté. Votre linge ou un linge de maison fourni&nbsp;: c’est vous qui choisissez.</p></li>
+      <li class="apparait"><h3>Les petits produits</h3><p>Papier toilette, savon, sacs poubelle, café&nbsp;: nous réassortissons ce que vous avez prévu pour vos voyageurs.</p></li>
+      <li class="apparait"><h3>Un œil sur le logement</h3><p>Casse, oubli, appareil en panne&nbsp;: nous vous le signalons tout de suite, avant l’arrivée suivante.</p></li>
+      <li class="apparait"><h3>Le grand ménage de saison</h3><p>Une à deux fois par an, ou entre deux saisons&nbsp;: le logement nettoyé de fond en comble.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="bloc bloc--blanc" id="simulateur">
+  <div class="wrap">
+    <div class="bloc__tete">
+      <h2>Combien coûte un ménage entre deux voyageurs&nbsp;?</h2>
+      <p class="apparait">Pour un logement ou pour tout un parc&nbsp;: une estimation tout de suite, confirmée ensuite par un devis gratuit.</p>
+    </div>
+    <form class="simu" data-simu="conciergerie" data-wa="{{tel_intl}}" action="devis.html#location" novalidate>
+      <div class="fiche">
+        <div class="deux">
+          <div class="champ">
+            <label for="sc-logements">Logements</label>
+            <div class="pas">
+              <button type="button" data-pas="-1" aria-label="Un logement de moins">−</button>
+              <input id="sc-logements" name="logements" type="number" inputmode="numeric" min="1" max="200" value="1">
+              <button type="button" data-pas="1" aria-label="Un logement de plus">+</button>
+            </div>
+          </div>
+          <div class="champ">
+            <label for="sc-rotations">Ménages par mois <small>par logement</small></label>
+            <div class="pas">
+              <button type="button" data-pas="-1" aria-label="Un ménage de moins">−</button>
+              <input id="sc-rotations" name="rotations" type="number" inputmode="numeric" min="1" max="31" value="8">
+              <button type="button" data-pas="1" aria-label="Un ménage de plus">+</button>
+            </div>
+          </div>
+        </div>
+        <fieldset class="champ">
+          <legend>Taille du logement <small>la plus courante, si vous en avez plusieurs</small></legend>
+          <div class="puces">
+            <label class="puce"><input type="radio" name="taille" value="studio"><span>Studio</span></label>
+            <label class="puce"><input type="radio" name="taille" value="t2" checked><span>2 pièces</span></label>
+            <label class="puce"><input type="radio" name="taille" value="t3"><span>3 pièces</span></label>
+            <label class="puce"><input type="radio" name="taille" value="t4"><span>4 pièces et plus</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="champ">
+          <legend>Le linge de lit et de bain</legend>
+          <div class="puces">
+            <label class="puce"><input type="radio" name="linge" value="fourni" checked><span>Fourni et lavé par nous</span></label>
+            <label class="puce"><input type="radio" name="linge" value="sur-place"><span>Le vôtre, déjà sur place</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="champ">
+          <legend>En plus <small>facultatif</small></legend>
+          <div class="puces">
+            <label class="puce"><input type="checkbox" name="option" value="reassort"><span>Réassort des consommables</span></label>
+            <label class="puce"><input type="checkbox" name="option" value="photos"><span>Compte rendu photo</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="champ champ--dernier coord">
+          <legend>Vos coordonnées</legend>
+          <div class="coord__grille">
+            <div class="coord__champ" data-envoi-email><label for="sc-email">E-mail <small>pour recevoir le devis</small></label><input class="saisie" id="sc-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="vous@exemple.fr"></div>
+            <div class="coord__champ"><label for="sc-prenom">Prénom <small>facultatif</small></label><input class="saisie" id="sc-prenom" name="prenom" autocomplete="given-name"></div>
+            <div class="coord__champ"><label for="sc-societe">Société <small>facultatif</small></label><input class="saisie" id="sc-societe" name="societe" autocomplete="organization" maxlength="80"></div>
+            <div class="coord__champ" data-envoi-email><label for="sc-tel">Téléphone <small>facultatif</small></label><input class="saisie" id="sc-tel" name="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"></div>
+            <div class="coord__champ"><label for="sc-cp">Code postal <small>facultatif</small></label><input class="saisie" id="sc-cp" name="cp" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="69003"></div>
+          </div>
+          <input class="piege" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </fieldset>
+      </div>
+      <aside class="simu__total">
+        <p class="surtitre">Votre estimation</p>
+        <p class="simu__prix" aria-hidden="true"><span data-sortie="prix">—</span>&nbsp;€<small data-sortie="unite">HT par ménage</small></p>
+        <ul class="simu__lignes" data-sortie="lignes"></ul>
+        <p class="simu__bas" data-sortie="bas"></p>
+        <p class="sr" aria-live="polite" data-sortie="annonce"></p>
+        <div class="simu__boutons">
+          <button class="btn btn--clair" type="button" data-envoyer data-envoi-email>{{icon:mail}} Recevoir mon devis par e-mail</button>
+          <button class="btn btn--wa" type="submit">{{icon:wa}} Recevoir mon devis sur WhatsApp</button>
+        </div>
+        <p class="simu__retour" role="status" aria-live="polite" data-envoi-email></p>
+        <p class="simu__code" data-code-offre hidden>Code de bienvenue <b></b> joint à votre demande.</p>
+        <p class="simu__note">Prix indicatifs hors taxes. Remise dès 30 ménages par mois. Le devis gratuit confirme le prix.</p>
+      </aside>
+    </form>
+  </div>
+  <script type="application/json" id="tarifs">{{tarifs}}</script>
+</section>
+
+<section class="bloc reponses">
+  <div class="wrap">
+    <div class="bloc__tete">
+      <h2>Avant de nous confier votre logement.</h2>
+      <p class="apparait">Les questions des propriétaires et des conciergeries.</p>
+    </div>
+    <ul>
+      <li class="reponse"><h3>Le ménage suit-il mes réservations&nbsp;?</h3><p>Vous nous donnez vos dates de départ et d’arrivée&nbsp;: nous passons entre les deux.</p>{{oui}}</li>
+      <li class="reponse"><h3>Travaillez-vous avec les conciergeries&nbsp;?</h3><p>Une conciergerie peut nous confier plusieurs logements et plusieurs propriétaires.</p>{{oui}}</li>
+      <li class="reponse"><h3>Le linge peut-il être fourni&nbsp;?</h3><p>Draps et serviettes fournis et lavés, ou votre propre linge&nbsp;: à préciser dans votre devis.</p>{{oui}}</li>
+      <li class="reponse"><h3>Un logement à Lyon et un autre à Paris&nbsp;?</h3><p>Nous intervenons dans les deux régions, avec la même exigence.</p>{{oui}}</li>
+    </ul>
+  </div>
+</section>

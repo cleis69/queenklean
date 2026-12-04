@@ -1,0 +1,150 @@
+<!--
+title: Ménage à domicile à Lyon et à Paris · Oui Klean
+desc: Ménage à domicile au forfait mensuel, une à trois fois par semaine, repassage, canapés, moquettes, punaises de lit, à Lyon, à Paris et en Île-de-France. 50 % de crédit d’impôt.
+page: particuliers
+-->
+<section class="tete">
+  <div class="wrap">
+    <div class="tete__grille">
+      <div>
+        <p class="surtitre" data-intro-fondu>Particuliers</p>
+        <h1 data-intro-fondu>Rentrer chez soi, et que tout soit fait<b>!</b></h1>
+      </div>
+      <div data-intro-fondu>
+        <p>Le ménage de votre maison ou de votre appartement, par la même personne à chaque passage, au rythme qui vous convient.</p>
+        <div class="hero__actions">
+          <a class="btn btn--plein" href="#forfait">Calculer mon forfait {{icon:arrow}}</a>
+          <a class="btn btn--contour" href="devis.html#particulier">Demander un devis</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="wrap"><div class="bandeau" data-image data-parallax="8"><img src="assets/img/chambre.webp" alt="Chambre lumineuse au lit fraîchement fait, draps de lin blanc" width="1200" height="1490"></div></div>
+
+<section class="bloc">
+  <div class="wrap">
+    <div class="bloc__tete">
+      <h2>Ce que nous faisons chez vous.</h2>
+      <p class="apparait">Choisissez une prestation ou combinez-les&nbsp;: le devis suit ce dont vous avez besoin.</p>
+    </div>
+    <ul class="prestations">
+      <li class="apparait"><h3>Ménage régulier</h3><p>Chaque semaine ou tous les quinze jours, le même jour, par le même intervenant. Sols, poussières, cuisine, salle de bain, lits&nbsp;: tout ce qui fait une maison tenue.</p></li>
+      <li class="apparait"><h3>Repassage</h3><p>Chemises, draps, linge de la semaine&nbsp;: repassé, plié, rangé. Seul ou en plus du ménage.</p></li>
+      <li class="apparait"><h3>Vitres</h3><p>Fenêtres, baies, portes vitrées et miroirs, à l’intérieur et à l’extérieur quand c’est accessible.</p></li>
+      <li class="apparait"><h3>Grand nettoyage</h3><p>Au printemps, avant de recevoir, après des travaux&nbsp;: placards, plinthes, électroménager, recoins oubliés.</p></li>
+      <li class="apparait"><h3>Emménagement et déménagement</h3><p>Un logement rendu impeccable pour l’état des lieux, ou prêt avant que vous ne posiez vos cartons.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- forfait -->
+<section class="bloc bloc--blanc" id="forfait">
+  <div class="wrap">
+    <div class="bloc__tete">
+      <h2>Votre ménage au forfait, chaque mois.</h2>
+      <p class="apparait">Une, deux ou trois fois par semaine, le même montant chaque mois. Et la moitié vous revient en crédit d’impôt.</p>
+    </div>
+    <form class="simu" data-simu="particuliers" data-wa="{{tel_intl}}" action="devis.html#particulier" novalidate>
+      <div class="fiche">
+        <fieldset class="champ">
+          <legend>Ménages par semaine</legend>
+          <div class="puces puces--grandes">
+            <label class="puce"><input type="radio" name="frequence" value="1" checked><span><em>1</em> par semaine</span></label>
+            <label class="puce"><input type="radio" name="frequence" value="2"><span><em>2</em> par semaine</span></label>
+            <label class="puce"><input type="radio" name="frequence" value="3"><span><em>3</em> par semaine</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="champ">
+          <legend>Durée de chaque ménage <small>2 h pour un studio, 3 h pour un 3 pièces, 4 h pour une maison</small></legend>
+          <div class="puces">
+            <label class="puce"><input type="radio" name="duree" value="2"><span>2 heures</span></label>
+            <label class="puce"><input type="radio" name="duree" value="3" checked><span>3 heures</span></label>
+            <label class="puce"><input type="radio" name="duree" value="4"><span>4 heures</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="champ">
+          <legend>En plus <small>facultatif</small></legend>
+          <div class="puces">
+            <label class="puce"><input type="checkbox" name="option" value="repassage"><span>Repassage, 1 heure de plus</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="champ champ--dernier coord">
+          <legend>Vos coordonnées</legend>
+          <div class="coord__grille">
+            <div class="coord__champ" data-envoi-email><label for="sp-email">E-mail <small>pour recevoir le devis</small></label><input class="saisie" id="sp-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="vous@exemple.fr"></div>
+            <div class="coord__champ"><label for="sp-prenom">Prénom <small>facultatif</small></label><input class="saisie" id="sp-prenom" name="prenom" autocomplete="given-name"></div>
+            <div class="coord__champ" data-envoi-email><label for="sp-tel">Téléphone <small>facultatif</small></label><input class="saisie" id="sp-tel" name="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"></div>
+            <div class="coord__champ"><label for="sp-cp">Code postal <small>facultatif</small></label><input class="saisie" id="sp-cp" name="cp" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="69006"></div>
+          </div>
+          <input class="piege" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </fieldset>
+      </div>
+      <aside class="simu__total">
+        <p class="surtitre">Votre estimation</p>
+        <p class="simu__prix" aria-hidden="true"><span data-sortie="prix">—</span>&nbsp;€<small data-sortie="unite">TTC par mois</small></p>
+        <ul class="simu__lignes" data-sortie="lignes"></ul>
+        <p class="simu__bas" data-sortie="bas"></p>
+        <p class="sr" aria-live="polite" data-sortie="annonce"></p>
+        <div class="simu__boutons">
+          <button class="btn btn--clair" type="button" data-envoyer data-envoi-email>{{icon:mail}} Recevoir mon devis par e-mail</button>
+          <button class="btn btn--wa" type="submit">{{icon:wa}} Recevoir mon devis sur WhatsApp</button>
+        </div>
+        <p class="simu__retour" role="status" aria-live="polite" data-envoi-email></p>
+        <p class="simu__code" data-code-offre hidden>Code de bienvenue <b></b> joint à votre demande.</p>
+        <p class="simu__note">Forfait calculé sur 52 semaines et lissé sur 12 mois. Prix indicatif, confirmé par un devis gratuit. Crédit d’impôt dans la limite des plafonds légaux.</p>
+      </aside>
+    </form>
+  </div>
+  <script type="application/json" id="tarifs">{{tarifs}}</script>
+</section>
+<!-- /forfait -->
+
+<section class="bloc" id="specialises">
+  <div class="wrap">
+    <div class="bloc__tete">
+      <h2>Les nettoyages spécialisés.</h2>
+      <p class="apparait">Ponctuels, sur devis, avec le matériel adapté et des produits écologiques.</p>
+    </div>
+    <ul class="prestations">
+      <li class="apparait"><h3>Canapés</h3><p>Tissu, microfibre ou cuir&nbsp;: nettoyage, détachage et désodorisation, sans démonter ni déplacer le canapé.</p></li>
+      <li class="apparait"><h3>Moquettes et tapis</h3><p>Shampoing et détachage en profondeur, pour retrouver la couleur et la douceur d’origine.</p></li>
+      <li class="apparait"><h3>Avant et après un traitement contre les punaises de lit</h3><p>Avant, nous préparons le logement pour que le traitement soit efficace. Après, nous le nettoyons à fond, pour que vous puissiez y revivre sereinement. Le traitement lui-même reste confié à un professionnel certifié.</p></li>
+    </ul>
+    <p class="apparait specialises__lien"><a class="lien" href="devis.html#particulier">Demander un devis pour un nettoyage spécialisé {{icon:arrow}}</a></p>
+  </div>
+</section>
+
+<section class="bloc reponses">
+  <div class="wrap">
+    <div class="bloc__tete">
+      <h2>Avant de nous confier vos clés.</h2>
+      <p class="apparait">Ce qui compte quand quelqu’un entre chez vous.</p>
+    </div>
+    <ul>
+      <li class="reponse"><h3>Toujours la même personne&nbsp;?</h3><p>Votre intervenant attitré apprend vos habitudes&nbsp;: vous n’expliquez qu’une fois.</p>{{oui}}</li>
+      <li class="reponse"><h3>Un remplaçant en cas d’absence&nbsp;?</h3><p>Nous organisons le remplacement et vous prévenons avant le passage.</p>{{oui}}</li>
+      <li class="reponse"><h3>Sans engagement&nbsp;?</h3><p>Vous pouvez changer de rythme ou arrêter quand vous le souhaitez.</p>{{oui}}</li>
+      <li class="reponse"><h3>Faut-il être là pendant le ménage&nbsp;?</h3><p>Pas du tout&nbsp;: beaucoup de nos clients nous confient une clé.</p>{{oui}}</li>
+    </ul>
+  </div>
+</section>
+
+<section class="bloc bloc--blanc" id="credit">
+  <div class="wrap credit">
+    <div>
+      <h2>Le crédit d’impôt, simplement.</h2>
+      <p class="apparait">Le ménage et le repassage à votre domicile ouvrent droit à un crédit d’impôt de 50&nbsp;% des sommes payées dans l’année, que vous soyez imposable ou non.</p>
+      <p class="apparait">Pour 100&nbsp;€ de ménage, 50&nbsp;€ vous reviennent. Chaque année, nous vous envoyons l’attestation fiscale à joindre à votre déclaration de revenus.</p>
+      <p class="petit apparait">Dépenses retenues dans la limite de 12&nbsp;000&nbsp;€ par an, plafond majoré selon la composition du foyer (article 199 sexdecies du Code général des impôts). Le crédit d’impôt concerne les particuliers à leur domicile, pas les locations saisonnières ni les locaux professionnels.</p>
+    </div>
+    <div class="moitie apparait" role="img" aria-label="Pour 100 euros de ménage, 50 euros vous reviennent en crédit d’impôt : il vous reste 50 euros à payer.">
+      <p class="moitie__chiffre" aria-hidden="true"><span data-compteur>50</span><small>%</small></p>
+      <div class="moitie__barre" aria-hidden="true"><i></i><i></i></div>
+      <div class="moitie__legende" aria-hidden="true">
+        <div><b>50&nbsp;€</b>ce que le ménage vous coûte vraiment</div>
+        <div><b>50&nbsp;€</b>crédit d’impôt, pour 100&nbsp;€ de ménage</div>
+      </div>
+    </div>
+  </div>
+</section>

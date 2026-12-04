@@ -1,0 +1,532 @@
+/* Oui Klean — interactions, puis mouvement (GSAP + ScrollTrigger + SplitText + Lenis).
+   Sans JavaScript, sans CDN ou en « mouvement réduit », tout reste lisible : rien n'attend ce script. */
+(function () {
+  var h = document.documentElement;
+  var $ = function (s, c) { return [].slice.call((c || document).querySelectorAll(s)); };
+  var reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  $('[data-annee]').forEach(function (e) { e.textContent = new Date().getFullYear(); });
+
+  // ── Menu mobile ──────────────────────────────────────────────────────────
+  var burger = document.querySelector('.burger');
+  if (burger) {
+    var fermer = function () {
+      document.body.classList.remove('menu-ouvert');
+      burger.setAttribute('aria-expanded', 'false');
+      burger.setAttribute('aria-label', 'Ouvrir le menu');
+    };
+    burger.addEventListener('click', function () {
+      var ouvert = document.body.classList.toggle('menu-ouvert');
+      burger.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+      burger.setAttribute('aria-label', ouvert ? 'Fermer le menu' : 'Ouvrir le menu');
+    });
+    $('.nav a').forEach(function (a) { a.addEventListener('click', fermer); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermer(); });
+  }
+
+  // ── Proposition de logo (sélecteur de maquette) ─────────────────────────
+  var choix = $('.couleurs button');
+  function marquer() {
+    var l = h.getAttribute('data-logo');
+    choix.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-l') === l ? 'true' : 'false'); });
+  }
+  choix.forEach(function (b) {
+    b.addEventListener('click', function () {
+      h.setAttribute('data-logo', b.getAttribute('data-l'));
+      try { localStorage.setItem('ok-logo', b.getAttribute('data-l')); } catch (e) {}
+      marquer();
+    });
+  });
+  $('[data-choisir]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      h.setAttribute('data-logo', b.getAttribute('data-choisir'));
+      try { localStorage.setItem('ok-logo', b.getAttribute('data-choisir')); } catch (e) {}
+      marquer(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+  marquer();
+
+  // ── Le « ! » se retourne quand il arrive à l'écran ───────────────────────
+  var vus = $('.reponse, .appel h2, .rappel li, [data-vu]');
+  vus.forEach(function (el) { el.setAttribute('data-vu', ''); });
+  function rejouer(el) { el.classList.remove('vu'); void el.offsetWidth; el.classList.add('vu'); }
+  if ('IntersectionObserver' in window) {
+    var oeil = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vu'); oeil.unobserve(e.target); } });
+    }, { threshold: 0.55 });
+    vus.forEach(function (el) { if (!el.hasAttribute('data-vu-manuel')) oeil.observe(el); });
+  } else { vus.forEach(function (el) { el.classList.add('vu'); }); }
+
+  // ── Haut de page : trois volets, un par métier (locations, bureaux, particuliers) ──
+  // La question, le volet ouvert, la fiche « C'est fait » et le raccourci changent ensemble.
+  // Survoler ou parcourir au clavier un volet ou un raccourci ouvre sa scène et met la rotation en pause.
+  $('[data-scenes]').forEach(function (hero) {
+    var rang = 0, pause = false, horsVue = false;
+    var total = $('.hero__q', hero).length;
+    function montrer(i) {
+      if (i === rang) return;
+      var avant = rang; rang = i;
+      $('.hero__q', hero).forEach(function (q) {
+        var s = +q.getAttribute('data-scene');
+        if (s === i) { q.style.transition = 'none'; q.classList.remove('sort'); void q.offsetWidth; q.style.transition = ''; q.classList.add('est-la'); }
+        else if (s === avant) { q.classList.add('sort'); q.classList.remove('est-la'); }
+        else q.classList.remove('est-la', 'sort');
+      });
+      $('[data-scene]:not(.hero__q)', hero).forEach(function (el) { el.classList.toggle('est-la', +el.getAttribute('data-scene') === i); });
+    }
+    if (!reduit && total > 1) {
+      setTimeout(function () {
+        setInterval(function () { if (!document.hidden && !pause && !horsVue) montrer((rang + 1) % total); }, 5200);
+      }, h.classList.contains('intro') ? 3800 : 2800);
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { horsVue = !e[0].isIntersecting; }).observe(hero);
+    }
+    $('.hero__raccourcis a, .hero__volet', hero).forEach(function (a) {
+      var i = +a.getAttribute('data-scene');
+      var tenir = function () { pause = true; montrer(i); }, lacher = function () { pause = false; };
+      a.addEventListener('mouseenter', tenir); a.addEventListener('focus', tenir);
+      a.addEventListener('mouseleave', lacher); a.addEventListener('blur', lacher);
+    });
+  });
+
+  // ── Code postal : intervenons-nous chez vous ? ───────────────────────────
+  // Départements desservis. Pour en ajouter un : son numéro et la façon de le dire.
+  var ZONES = {
+    '75': 'à Paris', '77': 'en Seine-et-Marne', '78': 'dans les Yvelines', '91': 'dans l’Essonne',
+    '92': 'dans les Hauts-de-Seine', '93': 'en Seine-Saint-Denis', '94': 'dans le Val-de-Marne', '95': 'dans le Val-d’Oise',
+    '01': 'dans l’Ain', '07': 'en Ardèche', '26': 'dans la Drôme', '38': 'en Isère',
+    '42': 'dans la Loire', '69': 'dans le Rhône', '73': 'en Savoie', '74': 'en Haute-Savoie'
+  };
+  function lire(cp) {
+    cp = (cp || '').replace(/\s/g, '');
+    if (!/^\d{5}$/.test(cp)) return null;
+    var d = cp.slice(0, 2);
+    return { cp: cp, dept: d, ou: ZONES[d] || null };
+  }
+  // La réponse « oui » (avec son flacon) est fournie par la page, dans <template id="t-oui">.
+  var gabarit = document.getElementById('t-oui');
+  var OUI = (gabarit ? gabarit.innerHTML : '<span class="sr">Oui.</span>') + ' ';
+
+  $('[data-cp]').forEach(function (form) {
+    var champ = form.querySelector('input'), sortie = form.querySelector('.cp__reponse');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var z = lire(champ.value);
+      if (!z) { sortie.innerHTML = '<p>Un code postal compte cinq chiffres, par exemple 69003 ou 75011.</p>'; champ.focus(); return; }
+      try { sessionStorage.setItem('ok-cp', z.cp); } catch (err) {}
+      sortie.innerHTML = z.ou
+        ? OUI + '<p>Nous intervenons ' + z.ou + ' (' + z.dept + '). <a href="devis.html">Demander un devis gratuit</a></p>'
+        : '<span class="cp__non">Sur demande.</span><p>Nos équipes sont basées à Lyon et à Paris. Ailleurs en France, nous étudions chaque demande&nbsp;: <a href="devis.html">décrivez-nous votre besoin</a>.</p>';
+      rejouer(sortie);
+    });
+  });
+
+  // ── Envoi par e-mail : devis et code de l'offre ──────────────────────────
+  // Le service d'envoi (dossier envoi/) a son adresse dans ENVOI_API (outils/build.py), posée sur <html data-envoi>.
+  // Sans adresse : en local, l'envoi est simulé pour voir le parcours ; en ligne, tout ce qui en dépend est caché.
+  var API = (h.getAttribute('data-envoi') || '').replace(/\/$/, '');
+  var enLocal = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  var demo = !API && enLocal;
+  var parEmail = !!API || demo;
+  var EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var NOM_OK = /^[\p{L}\p{N}][\p{L}\p{N}&'’ .,()-]{1,79}$/u;   // nom ou entreprise : pas de lien ni de balise
+  if (!parEmail) $('[data-envoi-email]').forEach(function (el) { el.hidden = true; });
+  function envoyer(chemin, donnees) {
+    if (demo) return new Promise(function (r) { setTimeout(function () { r({ ok: true, demo: true }); }, 800); });
+    return fetch(API + chemin, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(donnees) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.ok = r.ok && j.ok !== false; return j; }); });
+  }
+  var ECHEC = 'L’envoi n’a pas abouti. Réessayez dans un instant, ou écrivez-nous sur WhatsApp.';
+  // Le code de bienvenue : reçu par e-mail, il revient sur le site par le lien du message (…?code=OUI-XXXXXX).
+  var CODE_OK = /^OUI-[A-Z0-9]{6}$/;
+  var memoire = function (cle, val) { try { if (val === undefined) return JSON.parse(localStorage.getItem(cle) || 'null'); localStorage.setItem(cle, JSON.stringify(val)); } catch (err) { return null; } };
+  (function () {
+    var c = (new URLSearchParams(location.search).get('code') || '').toUpperCase();
+    if (CODE_OK.test(c)) { memoire('ok-code', c); memoire('ok-offre', { inscrit: Date.now() }); }
+  })();
+  var codeOffre = function () { var c = memoire('ok-code'); return CODE_OK.test(c || '') ? c : ''; };
+  $('[data-code-offre]').forEach(function (el) {
+    var c = codeOffre(); if (!c) return;
+    el.querySelector('b').textContent = c; el.hidden = false;
+  });
+  // Les coordonnées tapées une fois sont reprises d'un formulaire à l'autre (dans ce navigateur seulement).
+  function coordonnees(form) {
+    var val = function (n) { var i = form.querySelector('[name="' + n + '"]'); return i ? i.value.trim() : ''; };
+    var soc = form.querySelector('[name="societe"]');   // caché pour un particulier : on ne l'envoie pas
+    return { email: val('email'), prenom: val('prenom'), societe: soc && !soc.closest('[hidden]') ? soc.value.trim() : '', tel: val('tel'), cp: val('cp').replace(/\s/g, '') };
+  }
+  function retenir(c) { var m = memoire('ok-moi') || {}; ['email', 'prenom', 'societe', 'tel', 'nom'].forEach(function (k) { if (c[k]) m[k] = c[k]; }); memoire('ok-moi', m); }
+  function rappeler(form) {
+    var m = memoire('ok-moi') || {};
+    ['email', 'prenom', 'societe', 'tel', 'nom'].forEach(function (k) { var i = form.querySelector('[name="' + k + '"]'); if (i && !i.value && m[k]) i.value = m[k]; });
+  }
+  // Le bouton « par e-mail » : vérifie l'adresse, envoie, puis dit ce qui s'est passé.
+  function boutonEmail(form, bouton, retour, donnees) {
+    var champ = form.querySelector('[name="email"]');
+    var dire = function (t, ok) { retour.textContent = t; retour.classList.toggle('est-ok', !!ok); };
+    champ.addEventListener('input', function () { champ.removeAttribute('aria-invalid'); });
+    bouton.addEventListener('click', function () {
+      var d = donnees(); if (!d) return;
+      var c = coordonnees(form);
+      if (!EMAIL_OK.test(c.email)) {
+        champ.setAttribute('aria-invalid', 'true');
+        dire(c.email ? 'Cette adresse e-mail semble incomplète.' : 'Indiquez votre e-mail dans « Vos coordonnées » pour recevoir le devis.');
+        champ.focus(); return;
+      }
+      var piege = form.querySelector('[name="site_web"]');
+      d.contact = c; d.code = codeOffre(); d.site_web = piege ? piege.value : '';
+      var texte = bouton.innerHTML; bouton.disabled = true; bouton.textContent = 'Envoi en cours…'; dire('');
+      envoyer('/devis', d).then(function (r) {
+        if (!r.ok) throw r;
+        retenir(c);
+        dire('C’est envoyé à ' + c.email + '. Pensez à regarder dans les indésirables.' + (r.demo ? ' (Aperçu local : aucun e-mail n’est parti.)' : ''), true);
+      }).catch(function (r) { dire((r && r.message) || ECHEC); })
+        .then(function () { bouton.disabled = false; bouton.innerHTML = texte; });
+    });
+  }
+
+  // ── Demande de devis : un message WhatsApp tout prêt, ou un e-mail ───────
+  $('[data-devis]').forEach(function (form) {
+    var profils = $('input[name="profil"]', form), puces = $('[data-pour]', form);
+    var cp = form.querySelector('[name="cp"]'), mot = form.querySelector('.devis__cp'), erreur = form.querySelector('.devis__erreur');
+    function filtrer() {
+      var p = (profils.filter(function (r) { return r.checked; })[0] || profils[0]).getAttribute('data-profil');
+      puces.forEach(function (el) {
+        var montre = el.getAttribute('data-pour').split(' ').indexOf(p) > -1;
+        el.hidden = !montre;
+        if (!montre) el.querySelector('input').checked = false;
+      });
+    }
+    profils.forEach(function (r) { r.addEventListener('change', filtrer); });
+    // Arrivée depuis une page précise : devis.html#location ou #entreprise
+    var voulu = location.hash.replace('#', '');
+    profils.forEach(function (r) { if (r.getAttribute('data-profil') === voulu) r.checked = true; });
+    filtrer();
+
+    function dire() {
+      var z = lire(cp.value);
+      if (!z) { mot.textContent = ''; return; }
+      mot.innerHTML = z.ou ? OUI + 'Nous intervenons ' + z.ou + '.' : 'Nous n’intervenons pas encore dans ce département. Écrivez-nous quand même : nous vous répondrons.';
+      rejouer(mot);
+    }
+    cp.addEventListener('input', dire);
+    try { var garde = sessionStorage.getItem('ok-cp'); if (garde && !cp.value) { cp.value = garde; dire(); } } catch (err) {}
+
+    rappeler(form);
+    // Ce que demandent les deux envois : au moins une prestation et un code postal.
+    function collecter() {
+      var choix = function (nom) { return $('input[name="' + nom + '"]:checked', form).map(function (i) { return i.value; }); };
+      var besoins = choix('prestation'), z = lire(cp.value);
+      if (!besoins.length) { erreur.textContent = 'Choisissez au moins une prestation.'; return null; }
+      if (!z) { erreur.textContent = 'Indiquez votre code postal : cinq chiffres.'; cp.focus(); return null; }
+      erreur.textContent = '';
+      return { type: 'demande', profil: choix('profil')[0], prestations: besoins, rythme: choix('rythme')[0] || '',
+               detail: form.querySelector('[name="detail"]').value.trim().slice(0, 1500) };
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var d = collecter(); if (!d) return;
+      var c = coordonnees(form), code = codeOffre();
+      var lignes = ['Bonjour Oui Klean, je souhaite un devis.', '', 'Je suis : ' + d.profil, 'Besoin : ' + d.prestations.join(', ')];
+      if (d.rythme) lignes.push('Rythme : ' + d.rythme);
+      lignes.push('Code postal : ' + c.cp);
+      if (c.prenom) lignes.push('Prénom : ' + c.prenom);
+      if (c.societe) lignes.push('Société : ' + c.societe);
+      if (code) lignes.push('Code de bienvenue : ' + code);
+      if (d.detail) lignes.push('', d.detail);
+      window.open('https://wa.me/' + form.getAttribute('data-wa') + '?text=' + encodeURIComponent(lignes.join('\n')), '_blank', 'noopener');
+    });
+    var bEmail = form.querySelector('[data-envoyer]');
+    if (bEmail && parEmail) boutonEmail(form, bEmail, form.querySelector('.devis__retour'), collecter);
+  });
+
+  // ── Simulateurs : une estimation tout de suite, le devis par e-mail ou sur WhatsApp ──
+  // Le calcul est dans assets/js/calculs.js (partagé avec le service d'envoi) ;
+  // les prix viennent de TARIFS, en haut de outils/build.py, glissés dans la page en JSON.
+  var T = null;
+  try { T = JSON.parse(document.getElementById('tarifs').textContent); } catch (err) {}
+  var K = window.OK_CALCULS;
+
+  $('[data-simu]').forEach(function (form) {
+    var type = form.getAttribute('data-simu');
+    if (!T || !K) return;
+    var sortie = function (n) { return form.querySelector('[data-sortie="' + n + '"]'); };
+    var prixEl = sortie('prix'), dernier = null, delai;
+    var CONTACT = ['email', 'prenom', 'societe', 'tel', 'cp', 'site_web'];
+    function lire() {
+      var v = { option: [] };
+      $('input', form).forEach(function (i) {
+        if (CONTACT.indexOf(i.name) > -1) return;
+        if (i.type === 'radio') { if (i.checked) v[i.name] = i.value; }
+        else if (i.type === 'checkbox') { if (i.checked) v[i.name].push(i.value); }
+        else v[i.name] = i.value;
+      });
+      return v;
+    }
+    // Le grand chiffre glisse jusqu'à sa nouvelle valeur.
+    function compter(n) {
+      var de = dernier; dernier = n;
+      cancelAnimationFrame(prixEl._raf);
+      if (reduit || de === null) { prixEl.textContent = K.euros(n); return; }
+      var t0 = performance.now();
+      (function pas(t) {
+        var k = Math.min(1, (t - t0) / 450), e = 1 - Math.pow(1 - k, 3);
+        prixEl.textContent = K.euros(de + (n - de) * e);
+        if (k < 1) prixEl._raf = requestAnimationFrame(pas);
+      })(t0);
+    }
+    function maj() {
+      var r = K.calculer(type, T, lire());
+      $('.glisse', form).forEach(function (g) {
+        g.style.setProperty('--p', (g.value - g.min) / (g.max - g.min) * 100 + '%');
+        var o = form.querySelector('[data-valeur="' + g.name + '"]');
+        if (o) o.textContent = (+g.value).toLocaleString('fr-FR') + ' m²' + (+g.value >= +g.max ? ' et plus' : '');
+      });
+      compter(r.prix);
+      sortie('lignes').innerHTML = r.lignes.map(function (l) {
+        return '<li><span>' + l[0] + '</span><b>' + (typeof l[1] === 'number' ? K.euros(l[1]) + ' €' : l[1]) + '</b></li>';
+      }).join('');
+      sortie('bas').innerHTML = '<span>' + r.bas[0] + '</span><b>' + r.bas[1] + '</b>';
+      clearTimeout(delai);
+      delai = setTimeout(function () { sortie('annonce').textContent = 'Estimation : ' + r.annonce; }, 700);
+      return r;
+    }
+    form.addEventListener('input', function (e) { if (CONTACT.indexOf(e.target.name) < 0) maj(); });
+    form.addEventListener('change', function (e) { if (CONTACT.indexOf(e.target.name) < 0) maj(); });
+    $('[data-pas]', form).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var i = b.parentNode.querySelector('input'), n = (+i.value || 0) + +b.getAttribute('data-pas');
+        i.value = Math.min(+i.max, Math.max(+i.min, n));
+        maj();
+      });
+    });
+    rappeler(form);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var r = maj(), c = coordonnees(form), code = codeOffre();
+      var lignes = r.message.slice(), fin = lignes.length - 2;
+      var plus = [];
+      if (c.cp) plus.push('Code postal : ' + c.cp);
+      if (c.prenom) plus.push('Prénom : ' + c.prenom);
+      if (c.societe) plus.push('Société : ' + c.societe);
+      if (code) plus.push('Code de bienvenue : ' + code);
+      lignes.splice.apply(lignes, [fin, 0].concat(plus));
+      window.open('https://wa.me/' + form.getAttribute('data-wa') + '?text=' + encodeURIComponent(lignes.join('\n')), '_blank', 'noopener');
+    });
+    var bEmail = form.querySelector('[data-envoyer]');
+    if (bEmail && parEmail) boutonEmail(form, bEmail, form.querySelector('.simu__retour'), function () { return { type: type, valeurs: lire() }; });
+    maj();
+  });
+
+  // ── Offre de bienvenue : la fenêtre qui s'ouvre à la première visite ────
+  // Elle s'ouvre seule une fois par visite, pas avant la fin de l'ouverture du site,
+  // et plus du tout pendant 14 jours après « Non merci », ni après l'envoi du code.
+  // Sur téléphone, elle s'ouvre seule en bas de l'écran, sans bloquer la page.
+  var fenetre = document.getElementById('offre');
+  if (!fenetre || !fenetre.showModal) $('[data-ouvrir-offre]').forEach(function (b) { (b.closest('li') || b).hidden = true; });
+  if (fenetre && parEmail && fenetre.showModal) {
+    var etat = memoire('ok-offre') || {};
+    var feuille = matchMedia('(max-width: 640px)');
+    var fFormulaire = fenetre.querySelector('form'), fMerci = fenetre.querySelector('.offre__merci');
+    var fErreur = fenetre.querySelector('.offre__erreur'), fBouton = fFormulaire.querySelector('[type="submit"]');
+    var fermer = function () { if (fenetre.open) fenetre.close(); };
+    var ouvrir = function (seule) {
+      if (fenetre.open) return;
+      var modale = !(seule && feuille.matches);
+      if (modale) { fenetre.showModal(); h.classList.add('fenetre-ouverte'); if (window.__lenis) window.__lenis.stop(); }
+      else fenetre.show();
+      fenetre.classList.toggle('offre--feuille', !modale);
+      rappeler(fFormulaire);
+      if (modale && !feuille.matches && fMerci.hidden) {
+        var vide = $('.saisie', fFormulaire).filter(function (i) { return !i.value; })[0] || fFormulaire.querySelector('.saisie');
+        setTimeout(function () { vide.focus(); }, 60);
+      }
+    };
+    fenetre.addEventListener('close', function () {
+      h.classList.remove('fenetre-ouverte'); if (window.__lenis) window.__lenis.start();
+      etat = memoire('ok-offre') || {};
+      if (!etat.inscrit) { etat.ferme = Date.now(); memoire('ok-offre', etat); }
+    });
+    $('[data-fermer]', fenetre).forEach(function (b) { b.addEventListener('click', fermer); });
+    fenetre.addEventListener('click', function (e) { if (e.target === fenetre) fermer(); });   // clic sur le fond
+    fenetre.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermer(); });
+    $('[data-ouvrir-offre]').forEach(function (b) { b.addEventListener('click', function () { ouvrir(false); }); });
+
+    var recemment = etat.ferme && Date.now() - etat.ferme < 14 * 864e5;
+    var dejaVue = false; try { dejaVue = sessionStorage.getItem('ok-offre-vue'); } catch (err) {}
+    if (!etat.inscrit && !recemment && !dejaVue) {
+      setTimeout(function () {
+        if (document.body.classList.contains('menu-ouvert') || document.querySelector('dialog[open]')) return;
+        try { sessionStorage.setItem('ok-offre-vue', '1'); } catch (err) {}
+        ouvrir(true);
+      }, h.classList.contains('intro') ? 5200 : 2400);
+    }
+
+    fFormulaire.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var champ = function (n) { return fFormulaire.querySelector('[name="' + n + '"]'); };
+      var nom = champ('nom').value.trim().replace(/\s+/g, ' '), tel = champ('tel').value.trim(), email = champ('email').value.trim();
+      var dire = function (t) { fErreur.textContent = t; };
+      // Le premier champ à corriger reçoit le message et le curseur.
+      var faute = nom.length < 2 ? ['nom', 'Indiquez votre nom ou celui de votre entreprise.']
+        : !NOM_OK.test(nom) ? ['nom', 'Indiquez seulement votre nom ou celui de votre entreprise.']
+        : tel.replace(/\D/g, '').length < 9 ? ['tel', tel ? 'Ce numéro de téléphone semble incomplet.' : 'Indiquez votre numéro de téléphone.']
+        : !EMAIL_OK.test(email) ? ['email', email ? 'Cette adresse e-mail semble incomplète.' : 'Indiquez votre adresse e-mail.']
+        : null;
+      ['nom', 'tel', 'email'].forEach(function (n) { champ(n).removeAttribute('aria-invalid'); });
+      if (faute) { champ(faute[0]).setAttribute('aria-invalid', 'true'); dire(faute[1]); champ(faute[0]).focus(); return; }
+      dire('');
+      var texte = fBouton.innerHTML; fBouton.disabled = true; fBouton.textContent = 'Envoi…';
+      envoyer('/offre', {
+        email: email, nom: nom, tel: tel, offres: champ('offres').checked,
+        site_web: champ('site_web').value, page: location.pathname
+      }).then(function (r) {
+        if (!r.ok) throw r;
+        memoire('ok-offre', { inscrit: Date.now() }); retenir({ email: email, tel: tel, nom: nom });
+        fMerci.querySelector('[data-offre-email]').textContent = email;
+        fMerci.querySelector('[data-offre-demo]').hidden = !r.demo;
+        fFormulaire.hidden = true; fMerci.hidden = false;
+        var non = fenetre.querySelector('.offre__non'); if (non) non.hidden = true;   // plus de « Non merci » une fois inscrit
+        fMerci.querySelector('h2').focus();
+      }).catch(function (r) { dire((r && r.message) || ECHEC); })
+        .then(function () { fBouton.disabled = false; fBouton.innerHTML = texte; });
+    });
+  }
+
+  // ── Mouvement ────────────────────────────────────────────────────────────
+  if (!window.gsap || !window.ScrollTrigger) { h.classList.remove('anime', 'intro'); return; }
+  if (reduit) return;
+  // Arrivé après le filet de sécurité (CDN lent) : la page est déjà visible, on anime la suite sans rejouer l'ouverture.
+  var tard = !h.classList.contains('anime');
+  window.__moteur = true;
+  if (tard) { gsap.set('[data-intro],[data-intro-fondu]', { visibility: 'visible' }); h.classList.add('anime'); h.classList.remove('intro'); }
+  gsap.registerPlugin(ScrollTrigger);
+  if (window.SplitText) gsap.registerPlugin(SplitText);
+  ScrollTrigger.config({ ignoreMobileResize: true });
+  var grand = matchMedia('(min-width: 900px) and (pointer: fine)').matches;
+  var E = 'expo.out';
+  var attente = document.fonts && document.fonts.ready
+    ? Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 900); })])
+    : Promise.resolve();
+  attente.then(demarrer);
+
+  function lignes(el, vars) {
+    if (!window.SplitText) return gsap.from(el, Object.assign({ y: 40, autoAlpha: 0, duration: 1.1, ease: E }, vars));
+    SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'l', autoSplit: true, onSplit: function (s) {
+      return gsap.from(s.lines, Object.assign({ yPercent: 115, duration: 1.25, ease: E, stagger: .085 }, vars));
+    } });
+  }
+
+  function demarrer() {
+    var lenis = null;
+    if (grand && window.Lenis) {
+      lenis = window.__lenis = new Lenis({ lerp: .09, wheelMultiplier: 1 });
+      if (h.classList.contains('fenetre-ouverte')) lenis.stop();
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+      gsap.ticker.lagSmoothing(0);
+      $('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var id = a.getAttribute('href'); if (id.length < 2) return;
+          var c = document.querySelector(id);
+          if (c) { e.preventDefault(); lenis.scrollTo(c, { offset: -90, duration: 1.4 }); }
+        });
+      });
+    }
+    gsap.to('.progression', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .3 } });
+    ScrollTrigger.create({ start: 60, end: 'max', toggleClass: { targets: '.pilule', className: 'pilule--pleine' } });
+
+    // -- ouverture : le rideau, puis le haut de page -------------------------
+    var tl = gsap.timeline({ defaults: { ease: E } });
+    var rideau = document.querySelector('.rideau');
+    if (rideau && h.classList.contains('intro') && !tard) {
+      if (lenis) lenis.stop();
+      tl.from($('.rideau .mot > span'), { yPercent: 120, duration: .9, stagger: .035 })
+        .to(rideau, { yPercent: -100, duration: 1.1, ease: 'expo.inOut' }, '+=.95')
+        .add(function () { rideau.remove(); if (lenis) lenis.start(); });
+    } else if (rideau) { rideau.remove(); }
+    if (grand && !tard) {
+      var debut = tl.duration() ? '-=.6' : 0;
+      $('[data-intro-image]').forEach(function (v) {
+        var volets = $('.hero__volet', v);
+        if (volets.length) tl.from(volets, { yPercent: 16, autoAlpha: 0, duration: 1.4, stagger: .1, clearProps: 'transform,opacity,visibility' }, debut);
+        else $('img', v).forEach(function (img) { tl.from(img, { scale: 1.18, duration: 2.2 }, debut); });
+      });
+      $('[data-intro]').forEach(function (t) {
+        gsap.set(t, { visibility: 'visible' });
+        tl.from(t.firstElementChild || t, { yPercent: 108, duration: 1.3 }, debut);
+      });
+      var fondus = $('[data-intro-fondu]');
+      if (fondus.length) { gsap.set(fondus, { visibility: 'visible' }); tl.from(fondus, { y: 28, autoAlpha: 0, duration: 1.1, stagger: .08 }, tl.duration() ? '-=1' : 0); }
+    }
+
+    // -- la grande photo se referme en carte arrondie ------------------------
+    $('[data-hero-retrecit]').forEach(function (hero) {
+      var st = { trigger: hero, start: 'top top', end: 'bottom top', scrub: true };
+      gsap.to(hero, { clipPath: grand ? 'inset(0% 2.5% 7% 2.5% round 28px)' : 'inset(0% 0% 4% 0% round 0px 0px 22px 22px)', ease: 'none', scrollTrigger: st });
+      var img = hero.querySelector('img');
+      if (img) gsap.to(img, { yPercent: grand ? 12 : 7, ease: 'none', scrollTrigger: st });
+    });
+
+    // -- titres de section, révélés ligne par ligne --------------------------
+    $('main h2:not([data-sans-split])').forEach(function (t) {
+      lignes(t, { scrollTrigger: { trigger: t, start: 'top 88%', once: true } });
+    });
+
+    // -- montées en fondu ----------------------------------------------------
+    var fond = $('.apparait').filter(function (el) { return !el.closest('[data-intro-fondu]') && !el.hasAttribute('data-intro-fondu'); });
+    gsap.set(fond, { autoAlpha: 0, y: grand ? 44 : 24 });
+    ScrollTrigger.batch(fond, { start: 'top 92%', once: true, onEnter: function (b) { gsap.to(b, { autoAlpha: 1, y: 0, duration: 1.15, ease: E, stagger: .09, overwrite: true }); } });
+
+    // -- photos : dévoilement de bas en haut, puis parallaxe -----------------
+    $('[data-image]').forEach(function (cadre) {
+      var img = cadre.querySelector('img'); if (!img) return;
+      var par = cadre.hasAttribute('data-parallax');
+      gsap.fromTo(cadre, { clipPath: 'inset(100% 0% 0% 0% round 24px)' }, { clipPath: 'inset(0% 0% 0% 0% round 24px)', duration: 1.5, ease: 'expo.inOut', scrollTrigger: { trigger: cadre, start: 'top 90%', once: true } });
+      gsap.fromTo(img, { scale: par ? 1.38 : 1.25 }, { scale: par ? 1.14 : 1, duration: 1.9, ease: E, scrollTrigger: { trigger: cadre, start: 'top 90%', once: true } });
+    });
+    $('[data-parallax]').forEach(function (cadre) {
+      var img = cadre.querySelector('img'); if (!img) return;
+      var a = parseFloat(cadre.getAttribute('data-parallax')) || 8; if (!grand) a *= .5;
+      gsap.fromTo(img, { yPercent: -a }, { yPercent: a, ease: 'none', scrollTrigger: { trigger: cadre, start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+
+    // -- compteur et moitié qui revient --------------------------------------
+    $('[data-compteur]').forEach(function (el) {
+      var cible = parseFloat(el.textContent); if (isNaN(cible)) return;
+      var o = { v: 0 }; el.textContent = '0';
+      gsap.to(o, { v: cible, duration: 1.8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true }, onUpdate: function () { el.textContent = Math.round(o.v); } });
+    });
+    $('.moitie__barre i:last-child').forEach(function (el) {
+      gsap.from(el, { scaleX: 0, duration: 1.6, ease: 'expo.inOut', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+    });
+
+    // -- bandeau en boucle, sensible à la vitesse de défilement --------------
+    $('[data-defilant]').forEach(function (b) {
+      var rangs = b.querySelector('.rangs'); if (!rangs) return;
+      var boucle = gsap.to(rangs, { xPercent: -50, ease: 'none', duration: grand ? 38 : 26, repeat: -1 });
+      if (grand) ScrollTrigger.create({ trigger: b, start: 'top bottom', end: 'bottom top', onUpdate: function (s) {
+        var v = s.getVelocity() / 260;
+        gsap.to(boucle, { timeScale: (s.direction < 0 ? -1 : 1) * Math.min(5, 1 + Math.abs(v)), duration: .25, overwrite: true });
+        gsap.to(boucle, { timeScale: s.direction < 0 ? -1 : 1, duration: 1.2, delay: .25, overwrite: 'auto' });
+      } });
+    });
+
+    // -- boutons magnétiques (souris seulement) ------------------------------
+    if (grand) $('.btn').forEach(function (b) {
+      var x = gsap.quickTo(b, 'x', { duration: .5, ease: 'power3' }), y = gsap.quickTo(b, 'y', { duration: .5, ease: 'power3' });
+      b.addEventListener('mousemove', function (e) { var r = b.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * .22); y((e.clientY - r.top - r.height / 2) * .32); });
+      b.addEventListener('mouseleave', function () { x(0); y(0); });
+    });
+
+    // -- signature géante du pied de page ------------------------------------
+    $('.signature span').forEach(function (s) {
+      if (!window.SplitText) return;
+      var p = SplitText.create(s, { type: 'chars', mask: 'chars' });
+      var suite = p.chars.slice(), flacon = s.querySelector('.flacon');
+      if (flacon) suite.splice(2, 0, flacon);   // le flacon monte à sa place, entre « ou » et « klean! »
+      gsap.from(suite, { yPercent: 110, duration: 1.2, ease: E, stagger: .035, scrollTrigger: { trigger: s, start: 'top 96%', once: true } });
+    });
+
+    window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+  }
+})();

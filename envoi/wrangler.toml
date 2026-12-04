@@ -1,0 +1,26 @@
+# Oui Klean — service d'envoi des e-mails (voir LISEZ-MOI.md).
+name = "ouiklean-envoi"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Adresse d'envoi : elle doit être validée dans Brevo (Expéditeurs, domaines et IP dédiées).
+# ⚠️ Provisoire : à remplacer par l'adresse du domaine Oui Klean quand il existera (décidé le 04/12/2026).
+EXPEDITEUR = "contact@ms-vdk.fr"
+EXPEDITEUR_NOM = "Oui Klean"
+# Reçoit chaque demande de devis et, si NOTIFIER_OFFRE vaut "oui", chaque code de bienvenue envoyé.
+# ⚠️ Provisoire, comme EXPEDITEUR.
+DESTINATAIRE = "contact@ms-vdk.fr"
+NOTIFIER_OFFRE = "oui"
+# Numéros des listes Brevo (Contacts > Listes). Vide : le contact n'est rangé dans aucune liste.
+LISTE_OFFRE = ""        # « Offre de bienvenue » : chaque adresse qui reçoit un code
+LISTE_BONS_PLANS = ""   # « Bons plans » : seulement ceux qui ont coché la case
+LISTE_DEVIS = ""        # « Demandes de devis »
+# Sites autorisés à appeler le service, en plus de SITE_URL et de l'aperçu local (séparés par des virgules).
+ORIGINES = ""
+
+# Au plus 6 envois par minute et par visiteur, sur chaque adresse (/offre, /devis).
+[[ratelimits]]
+name = "LIMITE"
+namespace_id = "1701"
+simple = { limit = 6, period = 60 }
