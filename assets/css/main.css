@@ -149,7 +149,7 @@ html.anime [data-vu].vu .flacon__brume { animation: pschit 1s var(--net) .15s bo
 html:not(.anime) .progression { display: none; }
 .rideau { display: none; }
 html.intro .rideau { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--accent); color: var(--encre); }
-.rideau .mot { display: flex; overflow: hidden; font: 800 clamp(48px, 8.4vw, 136px)/1.05 var(--titres); padding-top: .2em; letter-spacing: -.06em; padding: 0 .08em .06em; }
+.rideau .mot { display: flex; overflow: hidden; font: 800 clamp(56px, 10.5vw, 170px)/1.05 var(--titres); padding-top: .2em; letter-spacing: -.06em; padding: 0 .08em .06em; }
 .rideau .mot span { display: inline-block; }
 html.intro .rideau .flacon { animation: presse .5s var(--net) .55s both; }
 html.intro .rideau .flacon__brume { animation: pschit 1s var(--net) .7s both; }
@@ -703,7 +703,7 @@ textarea.saisie { resize: vertical; min-height: 110px; }
 .pied__bas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; margin-top: clamp(40px, 5vw, 72px); padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .16); font-size: 14.5px; color: rgba(255, 255, 255, .6); }
 .pied__liens { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 .signature { text-align: center; margin-top: clamp(20px, 3vw, 44px); }
-.signature span { display: block; font: 800 15.6vw/.8 var(--titres); letter-spacing: -.07em; white-space: nowrap; transform: translateY(9%); }
+.signature span { display: block; font: 800 19.5vw/.8 var(--titres); letter-spacing: -.07em; white-space: nowrap; transform: translateY(9%); }
 @media (max-width: 860px) { .pied__grille { grid-template-columns: 1fr 1fr; } .pied__grille > div:first-child { grid-column: 1 / -1; } }
 
 /* Barre mobile et sélecteur de couleur ------------------------------------ */
@@ -824,17 +824,11 @@ html.lenis, html.lenis body { height: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 
-/* Queen Klean : le flacon couronné prend la place du « l ». */
-/* Aussi haut que le « K » : on lit un « l ». La couronne dépasse au-dessus. */
-.flacon--reine { height: 1em; width: .44em; margin: 0 -.02em 0 .01em; }
+/* WeKlean : le flacon prend la place du « l ». Aussi haut que le « K » : on lit un « l ». */
+.flacon--l { height: 1em; width: .44em; margin: 0 -.02em 0 .01em; }
 .logo { white-space: nowrap; }
-.logo .flacon--reine { margin-top: .2em; }
-.hero__oui--nom { font-size: clamp(76px, 9.2vw, 144px); line-height: .84; letter-spacing: -.06em; padding-top: .22em; }
-.hero__oui--nom > span + span { margin-top: .26em; }
-/* Sur mobile, le nom tient sur une seule ligne. */
-@media (max-width: 899px) {
-  .hero__oui--nom { font-size: clamp(36px, 14.5vw, 118px); white-space: nowrap; padding-top: .3em; }
-  .hero__oui--nom > span { display: inline-block; }
-  .hero__oui--nom > span + span { margin: 0 0 0 .22em; }
-}
+.logo .flacon--l { margin-top: .2em; }
+/* Le nom tient sur une seule ligne, sur ordinateur comme sur mobile. */
+.hero__oui--nom { font-size: clamp(60px, 8.6vw, 136px); line-height: .84; letter-spacing: -.06em; white-space: nowrap; padding-top: .12em; }
+@media (max-width: 899px) { .hero__oui--nom { font-size: clamp(36px, 19vw, 118px); } }
 @media (max-width: 440px) { .entete .logo { font-size: 21px; } }
